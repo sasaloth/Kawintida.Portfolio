@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+<title id="title">Normal cassette tape</title>
+<desc id="desc">A polished retro cassette illustration for the Kawintida portfolio.</desc>
+<defs>
+ <linearGradient id="body" x1="0" x2="0.9" y1="0" y2="1"><stop stop-color="#f0eaf0"/><stop offset="1" stop-color="#d8d1df"/></linearGradient>
+ <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a9a0c9"/><stop offset="1" stop-color="#f5f6ff"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#28345f" flood-opacity=".22"/></filter>
+</defs>
+<ellipse cx="450" cy="485" rx="310" ry="28" fill="#6d75a0" opacity=".14"/>
+<g filter="url(#shadow)" stroke-linejoin="round">
+ <rect x="95" y="65" width="710" height="420" rx="48" fill="url(#body)" stroke="#244fc0" stroke-width="5"/>
+ <rect x="125" y="95" width="650" height="260" rx="25" fill="#fffdfb" stroke="#244fc0" stroke-width="3"/>
+ <path d="M155 122h590v65H155z" fill="#f5f6ff" stroke="#244fc0" stroke-width="2"/>
+ <text x="450" y="164" text-anchor="middle" font-family="Arial,sans-serif" font-size="29" letter-spacing="3" fill="#2447a5" font-weight="700">KAWINTIDA PORTFOLIO</text>
+ <text x="700" y="215" font-family="Arial,sans-serif" font-size="20" fill="#315bd1">2026</text>
+ <rect x="250" y="215" width="400" height="115" rx="24" fill="url(#glass)" stroke="#244fc0" stroke-width="3"/>
+ <rect x="375" y="225" width="150" height="95" rx="10" fill="#d8d1df" opacity=".72"/>
+ <circle cx="305" cy="272" r="52" fill="#f7f7ff" stroke="#244fc0" stroke-width="7"/>
+ <circle cx="595" cy="272" r="52" fill="#f7f7ff" stroke="#244fc0" stroke-width="7"/>
+ <circle cx="305" cy="272" r="25" fill="#d8d1df" stroke="#315bd1" stroke-width="5"/>
+ <circle cx="595" cy="272" r="25" fill="#d8d1df" stroke="#315bd1" stroke-width="5"/>
+ <path d="M305 247v50m-25-25h50M595 247v50m-25-25h50" stroke="#244fc0" stroke-width="7" stroke-linecap="round"/>
+ <path d="M402 232l45 86m7-86l45 86" stroke="#315bd1" stroke-width="8" opacity=".6"/>
+ <path d="M140 375h620l-38 78H178z" fill="#f0eaf0" stroke="#244fc0" stroke-width="3"/>
+ <circle cx="255" cy="411" r="19" fill="#244fc0"/><circle cx="645" cy="411" r="19" fill="#244fc0"/>
+ <rect x="375" y="393" width="150" height="42" rx="12" fill="#fffdfb" stroke="#244fc0" stroke-width="3"/>
+ <circle cx="450" cy="414" r="9" fill="#315bd1"/>
+ <g fill="#315bd1">
+  <path d="M190 215l9 20 22 2-17 14 5 21-19-12-19 12 5-21-17-14 22-2z"/>
+  <path d="M710 215l9 20 22 2-17 14 5 21-19-12-19 12 5-21-17-14 22-2z"/>
+ </g>
+ <g fill="none" stroke="#244fc0" stroke-width="4" opacity=".75">
+  <circle cx="125" cy="95" r="9"/><circle cx="775" cy="95" r="9"/>
+  <circle cx="125" cy="455" r="9"/><circle cx="775" cy="455" r="9"/>
+ </g>
+</g>
+</svg>
