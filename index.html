@@ -107,11 +107,8 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .back{margin-bottom:22px}
 .grid.one{grid-template-columns:1fr}
 .feat>.body{min-width:0;padding:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-.feat .thumb{aspect-ratio:auto;min-height:clamp(240px,32vw,420px);font-size:clamp(2rem,4vw,3.4rem)}
+.feat .thumb{height:clamp(240px,32vw,420px);min-height:0;align-self:start;font-size:clamp(2rem,4vw,3.4rem)}
 .feat .ft{min-width:0;padding:clamp(18px,3vw,36px);display:grid;gap:14px;align-content:center;justify-items:start}
-.feat.wide-shot>.body{grid-template-columns:minmax(0,1fr);max-width:1280px;width:100%;margin:0 auto}
-.feat.wide-shot .thumb{aspect-ratio:16/7;min-height:0}
-.feat.wide-shot .ft{width:100%}
 .feat h3{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.3;padding:0}
 .feat .ft p{font-size:1rem;line-height:1.8}
 /* youtube mock */
@@ -172,7 +169,7 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 #prog{flex:0 1 220px;height:6px;border-radius:9px;background:var(--bub);overflow:hidden}
 #prog i{display:block;height:100%;width:0;background:var(--ink)}
 #player span:last-child{margin-left:auto}
-@media(max-width:800px){.stage,.about,.two,.feat>.body,.shots{grid-template-columns:minmax(0,1fr)}.stage{gap:14px}.stage>div:first-child{text-align:center}.flip{width:min(460px,92vw)}.logo,.rail{display:none}nav{top:8px;left:10px;transform:none;gap:0;padding:4px;max-width:calc(100vw - 88px)}nav a{padding:6px 10px;font-size:.82rem}#theme{top:8px;right:8px}#player span:last-child{display:none}.feat .thumb{min-height:clamp(220px,55vw,360px)}.feat.wide-shot .thumb{aspect-ratio:16/9;min-height:180px}.folders{margin-top:24px}.folder{min-height:112px;height:auto;padding:16px 7% 0}.folder b{font-size:clamp(.92rem,4vw,1.35rem)}}
+@media(max-width:800px){.stage,.about,.two,.feat>.body,.shots{grid-template-columns:minmax(0,1fr)}.stage{gap:14px}.stage>div:first-child{text-align:center}.flip{width:min(460px,92vw)}.logo,.rail{display:none}nav{top:8px;left:10px;transform:none;gap:0;padding:4px;max-width:calc(100vw - 88px)}nav a{padding:6px 10px;font-size:.82rem}#theme{top:8px;right:8px}#player span:last-child{display:none}.feat .thumb{height:clamp(220px,55vw,360px)}.folders{margin-top:24px}.folder{min-height:112px;height:auto;padding:16px 7% 0}.folder b{font-size:clamp(.92rem,4vw,1.35rem)}}
 @media(max-width:800px) and (orientation:portrait){.stage{padding-top:100px;padding-bottom:56px}.name{font-size:clamp(3rem,14vw,5rem)}.cta{margin-top:20px}}
 @media(max-width:950px) and (max-height:500px) and (orientation:landscape){section{min-height:auto;padding:76px 5vw 64px}#home .stage{min-height:100vh;min-height:100svh;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:70px 5vw 48px}.stage>div:first-child{text-align:center}.name{font-size:clamp(2.4rem,7vw,4rem)}.flip{width:min(42vw,340px)}.cta{margin-top:12px}.btn{padding:9px 18px}nav{top:6px}#theme{top:6px}#player{height:42px;gap:8px;padding:0 14px;font-size:.7rem}#prog{flex:1 1 80px}.feat>.body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feat .thumb{min-height:220px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cat,.reel,.flip{animation:none}.flip,.folder{transition:none}}
@@ -346,9 +343,9 @@ const MEW={t:"mew lalita Day",d:"เว็บที่ออกแบบแล�
 const GMMK={t:"Official GMM Karaoke · นางฟ้ากลับสวรรค์",d:"คลิปเพลงได้มอบหมายในการทำซับเพลงคาราโอเกะ ลงเป็นทางการระหว่างฝึกงานที่บริษัท จีเอ็มเอ็ม แกรมมี่ จำกัด (มหาชน) · เพลงนางฟ้ากลับสวรรค์ - ตรี ชัยณรงค์ ผลงานที่ใช้ Premiere Pro ในการทำซับเพลงคาราโอเกะ โดยจับจังหวะให้ตรงกับเสียงนักร้อง",yt:"cpNA1zRM-X0",tag:"GMM Grammy"};
 const CATS=[
 {id:"big",name:"The Big Projects",tag:"Project",desc:"",feature:1,items:[
- {t:"Umkijoon Thai Fans Project",sub:"UmkijoonThaiFansProject x บ้านเบส UMKIJOON THAILAND",d:"โปรเจกต์พิเศษสนับสนุนศิลปิน (Fan Support Project) ร่วมกับบ้านเบส UMKIJOON THAILAND เพื่อแสดงความรักและความยินดีในโอกาสสำคัญ ที่Centerpoint Entertainment ในงาน“ด้อมมิดเดิลเอจร่วมใจส่งเมนไปเซ็นเตอร์พ้อยท์” วันที่ 21-23 กันยายน ปี 2564 * รูปที่เห็นเป็นรูปที่รับการคัดเลือกให้เห็นป้ายวันนั้น และ ตนเองทำหน้าที่ประสานงานหลักและเป็น 1 ในคณะกรรมการในโปรโมททำป้ายโปรโมทในงาน“ด้อมมิดเดิลเอจร่วมใจส่งเมนไปเซ็นเตอร์พ้อยท์” ซึ่งเป็นงานที่รวมบ้านแฟนคลับด้อมต่างๆพร้อมใจทำป้ายโปรโมทหรือเนื่องในโอกาสวันสำคัญให้กับศิลปินที่ชอบ",cta:"คลิกเพื่อดูรายละเอียดโปรเจกต์ ↗",url:"https://x.com/centerpoint_ent/status/1440103482204176389?s=20"},MEW]},
+ {t:"Umkijoon Thai Fans Project",sub:"UmkijoonThaiFansProject x บ้านเบส UMKIJOON THAILAND",d:"โปรเจกต์พิเศษสนับสนุนศิลปิน (Fan Support Project) ร่วมกับบ้านเบส UMKIJOON THAILAND เพื่อแสดงความรักและความยินดีในโอกาสสำคัญ ที่Centerpoint Entertainment ในงาน“ด้อมมิดเดิลเอจร่วมใจส่งเมนไปเซ็นเตอร์พ้อยท์” วันที่ 21-23 กันยายน ปี 2564 * รูปที่เห็นเป็นรูปที่รับการคัดเลือกให้เห็นป้ายวันนั้น และ ตนเองทำหน้าที่ประสานงานหลักและเป็น 1 ในคณะกรรมการในโปรโมททำป้ายโปรโมทในงาน“ด้อมมิดเดิลเอจร่วมใจส่งเมนไปเซ็นเตอร์พ้อยท์” ซึ่งเป็นงานที่รวมบ้านแฟนคลับด้อมต่างๆพร้อมใจทำป้ายโปรโมทหรือเนื่องในโอกาสวันสำคัญให้กับศิลปินที่ชอบ",img:"E_X-2OcVEAYZX8M.jfif",cta:"คลิกเพื่อดูรายละเอียดโปรเจกต์ ↗",url:"https://x.com/centerpoint_ent/status/1440103482204176389?s=20"},MEW]},
 {id:"intern",name:"Internship",tag:"GMM Grammy",desc:"Featured Project · Graphic Design & Music Content",subcategories:[{id:"editor",label:"Editor",mock:1},{id:"video-shots",label:"Video Shots",mock:"phone",slots:3},{id:"music",label:"Music Content",mock:1}],info:{role:"Graphic Designer / Content Creator จัด Playlist และทำ Content ให้ Social Media ของหน่วยงาน ตัดคลิป Shorts คิดชื่อคลิป Playlist ลงช่อง YouTube ของหน่วยงาน",did:["Playlist Curation","YouTube Content","Shorts Editing","Thumbnail / Graphic Design"],tools:["Photoshop","Premiere Pro","CapCut"]},items:[
- {t:"Grammy Big · ผู้ติดตามครบ 8 ล้าน",d:"กราฟิกขอบคุณผู้ติดตามครบ 8,000,000 คน ช่อง Grammy Big",img:"work-images/grammy-big-8m-subscribers.jpg",fit:"contain",tag:"Graphic"},
+ {t:"Grammy Big · ผู้ติดตามครบ 8 ล้าน",d:"กราฟิกขอบคุณผู้ติดตามครบ 8,000,000 คน ช่อง Grammy Big",tag:"Graphic"},
  {t:"เพลงฮิตติดชาร์จตลอดกาล รวมเพลงฮิต 2026",d:"",yt:"VXLp3fYrzuw",subcategory:"music"},
  {t:"เพลงฮิตร้านเหล้า รวมคนเลวที่รักเธอ 【LONGPLAY】",d:"",yt:"VYMgmDZwQas",subcategory:"music"},
  {t:"รวมเพลง อัสนี วสันต์ ยุค 90's สุดฮิต",d:"คิดชื่อ Playlist และค้นหาเพลงเพื่อเข้ากับตัว Playlist เพื่อให้คนฟังได้อารมณ์",yt:"hn_pPNhCKzU",start:38},
@@ -361,17 +358,17 @@ const CATS=[
  {t:"Video Shot 4",d:"Video Shot ระหว่างฝึกงาน",yt:"yu3ZOPs-_5k",tag:"Video Shot",subcategory:"video-shots"},
  {t:"คําว่าฮักมันเฮี่ยถิ่มไส - #มนต์แคนแก่นคูน",d:"Video Shot ระหว่างฝึกงาน",yt:"JQCQsLx6un8",tag:"Video Shot",subcategory:"video-shots"}]},
 {id:"graphic",name:"Graphic Design",tag:"Graphic",desc:"Thumbnail, Artwork & Visual Content",subcategories:[{id:"thumbnail",label:"YouTube Thumbnail",mock:1},{id:"fan-art",label:"Fan Art / Birthday Artwork"},{id:"logo-package",label:"Logo / package"}],info:{role:"Graphic Designer / Visual Content Creator",did:["YouTube Thumbnail","Fan Art / Birthday Artwork","Social Media Visuals","Content Design"],tools:["Photoshop","Illustrator","Procreate","Canva"]},items:[
- {t:"Free talk 2",d:"ทำThumbnailยูทูปช่องKurumi Maki Ch.",tag:"Thumbnail",subcategory:"thumbnail"},
- {t:"Free talk 1",d:"ทำThumbnailยูทูปช่องKurumi Maki Ch.",tag:"Thumbnail",subcategory:"thumbnail"},
- {t:"งานกราฟิกเกม Valorant และสงครามส่งด่วน",d:"Thumbnail / YouTube Content · ช่อง Mr Zane",tag:"Thumbnail",subcategory:"thumbnail",url:"https://www.youtube.com/live/WLczOHtClmM"},
- {t:"Gartic Phone Thumbnail",d:"สำหรับช่อง Moonlight Ch.",tag:"Thumbnail",subcategory:"thumbnail"},
+ {t:"Free talk 2",d:"ทำThumbnailยูทูปช่องKurumi Maki Ch.",img:"Ep2.png",tag:"Thumbnail",subcategory:"thumbnail"},
+ {t:"Free talk 1",d:"ทำThumbnailยูทูปช่องKurumi Maki Ch.",img:"Ep1.png",tag:"Thumbnail",subcategory:"thumbnail"},
+ {t:"งานกราฟิกเกม Valorant และสงครามส่งด่วน",d:"Thumbnail / YouTube Content · ช่อง Mr Zane",img:"valo2.png",tag:"Thumbnail",subcategory:"thumbnail",url:"https://www.youtube.com/live/WLczOHtClmM"},
+ {t:"Gartic Phone Thumbnail",d:"สำหรับช่อง Moonlight Ch.",img:"gartic phone.png",tag:"Thumbnail",subcategory:"thumbnail"},
  {t:"วิญญาณในหมอกแห่งบ้านแบล็กฟอเรสต์",d:"YouTube Thumbnail · สถานีเสียงหลังตีสาม",tag:"Thumbnail",subcategory:"thumbnail",img:"work-images/thumbnail-haunted-forest.png",fit:"contain"},
  {t:"ของขวัญจากคนข้างบ้าน",d:"YouTube Thumbnail · สถานีเสียงหลังตีสาม",tag:"Thumbnail",subcategory:"thumbnail",img:"work-images/thumbnail-neighbors-gift.png",fit:"contain"},
  {t:"บันทึกในโรงพยาบาลร้าง",d:"YouTube Thumbnail · สถานีเสียงหลังตีสาม",tag:"Thumbnail",subcategory:"thumbnail",img:"work-images/thumbnail-abandoned-hospital.png",fit:"contain"},
- {t:"Happy Umkijoon Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art",url:"https://www.instagram.com/p/DXZfuAfk582/"},
- {t:"Happy Jin Kyung Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art"},
- {t:"Happy Sung Min Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art",url:"https://www.instagram.com/p/DR184SVE_lr/"},
- {t:"Happy Shin Dong Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art"}]},
+ {t:"Happy Umkijoon Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",img:"umjoon.jpg",fit:"contain",tag:"Artwork",subcategory:"fan-art",url:"https://www.instagram.com/p/DXZfuAfk582/"},
+ {t:"Happy Jin Kyung Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",img:"jin kyung.jpg",fit:"contain",tag:"Artwork",subcategory:"fan-art"},
+ {t:"Happy Sung Min Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",img:"sungmin_page-0001.jpg",fit:"contain",tag:"Artwork",subcategory:"fan-art",url:"https://www.instagram.com/p/DR184SVE_lr/"},
+ {t:"Happy Shin Dong Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",img:"hbd shin dong.png",fit:"contain",tag:"Artwork",subcategory:"fan-art"}]},
 {id:"editor",name:"Editor",tag:"Video",desc:"Video Editing, Short-form Content & Visual Storytelling",subcategories:[{id:"video",label:"Video",mock:1},{id:"video-shot",label:"Video Shot",mock:"phone"}],info:{role:"Video Editor / Content Creator",did:["Shorts Editing","Video Storytelling","Fan-made Content","Social Media Video"],tools:["Premiere Pro","CapCut","Aegisub"]},items:[
  {t:"Featured Edit",d:"ผลงานตัดต่อเด่น",yt:"g7m734R0EE4",subcategory:"video"},
  {t:"Q&A ใครเอ๋อกันไม่มีหลอก Ep1",d:"ทำให้ช่องยูทูปหนิ่งเอ๋อ🐬 1ในวีทูบโปรเจกต์วีทูเบอร์ สังกัด นอกทะเล (ชื่อยังไม่เป็นทางการ)",yt:"k0ehbdxSDhs",subcategory:"video"},
@@ -409,7 +406,7 @@ const card=(w,c,i)=>{
   const im=w.img||(w.imgs&&w.imgs[0]),bg=im?`url('${im}')`:w.yt?`url('https://img.youtube.com/vi/${w.yt}/hqdefault.jpg')`:"";
   const thumbClass=`thumb${w.yt?" play":""}${w.fit==="contain"?" contain":""}`;
   const thumbStyle=bg?`background-image:${bg};${w.fit==="contain"?"background-size:contain;background-repeat:no-repeat;background-color:var(--lav);":""}`:"";
-  if(c.feature)return `<div class="win feat${w.fit==="contain"?" wide-shot":""}"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" style="${thumbStyle}">${bg?"":w.t}</div><div class="ft">${w.sub?`<p class="mono">${w.sub}</p>`:""}<h3>${w.t}</h3><p>${w.d}</p>${w.url?`<a class="btn" href="${w.url}" target="_blank" rel="noopener">${w.cta||"เปิดดู ↗"}</a>`:""}</div></div></div>`;
+  if(c.feature)return `<div class="win feat"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" style="${thumbStyle}">${bg?"":w.t}</div><div class="ft">${w.sub?`<p class="mono">${w.sub}</p>`:""}<h3>${w.t}</h3><p>${w.d}</p>${w.url?`<a class="btn" href="${w.url}" target="_blank" rel="noopener">${w.cta||"เปิดดู ↗"}</a>`:""}</div></div></div>`;
   return `<div class="card win" role="button" tabindex="0" data-i="${i}" data-subcategory="${w.subcategory||""}"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" style="${thumbStyle}">${bg?"":w.t}</div><h3>${w.t}</h3><p>${w.d}</p></div></div>`;
 };
 const chips=l=>`<div class="chips">${l.map(s=>`<span class="chip" style="cursor:default">${s}</span>`).join("")}</div>`;
