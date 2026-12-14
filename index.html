@@ -18,7 +18,8 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--ink2);outline-offset:3px}
 .mono{font-family:"Space Mono",monospace}
 /* nav */
-nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;background:color-mix(in srgb,var(--win) 85%,transparent);backdrop-filter:blur(8px);border:2px solid var(--bub);border-radius:99px;box-shadow:0 6px 18px var(--shadow);max-width:calc(100vw - 150px);overflow-x:auto}
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;background:color-mix(in srgb,var(--win) 85%,transparent);backdrop-filter:blur(8px);border:2px solid var(--bub);border-radius:99px;box-shadow:0 6px 18px var(--shadow);max-width:calc(100vw - 150px);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
 nav a{text-decoration:none;padding:6px 14px;border-radius:99px;font-size:.9rem;white-space:nowrap}
 nav a.on{background:var(--ink);color:var(--paper)}
 .logo{position:fixed;top:14px;left:18px;z-index:20;font:700 .8rem/1.1 "Space Mono",monospace;text-decoration:none}
@@ -40,7 +41,7 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 /* hero */
 #home{padding:0;display:block;background:radial-gradient(circle at 20% 25%,color-mix(in srgb,var(--pink) 55%,transparent),transparent 40%),radial-gradient(circle at 80% 75%,color-mix(in srgb,var(--bub) 70%,transparent),transparent 45%)}
 [data-theme=dark] #home{background:radial-gradient(circle at 20% 25%,color-mix(in srgb,var(--pink) 20%,transparent),transparent 60%),radial-gradient(circle at 80% 75%,color-mix(in srgb,var(--bub) 70%,transparent),transparent 60%)}
-.stage{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);place-items:center;align-content:center;gap:clamp(16px,3vw,40px);padding:90px 5vw 40px;overflow:hidden}
+.stage{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);place-items:center;align-content:center;gap:clamp(16px,3vw,40px);padding:90px 5vw 40px calc(5vw + 92px);overflow:hidden}
 .stage>div:first-child{text-align:center}
 .name{margin-bottom:.35em;position:relative;display:inline-block;font:clamp(3rem,7vw,6rem)/1.1 Yellowtail,cursive;padding:.1em .2em}
 .name::after{content:"";position:absolute;inset:-4% -14%;border:3px solid var(--ink);border-top-color:transparent;border-radius:50%;transform:rotate(-8deg);pointer-events:none}
@@ -63,8 +64,9 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .chip{cursor:default;padding:5px 14px;border:2px solid var(--ink);border-radius:99px;background:var(--lav);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 /* about */
-.about{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
-.photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:16px;border:3px solid var(--ink);background:var(--lav)}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.72fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1100px;margin:0 auto}
+.pf{position:relative;width:min(100%,360px);margin:0 auto}
+.photo{display:block;width:100%;max-height:440px;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:16px;border:3px solid var(--ink);background:var(--lav);box-shadow:8px 8px 0 var(--shadow)}
 .about-info p{margin:8px 0}
 .about-info a{overflow-wrap:anywhere}
 /* works */
@@ -72,8 +74,16 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .card{display:block;cursor:pointer;transition:transform .15s}
 .card:hover{transform:translate(-2px,-2px)}
 .card .body{padding:0}
-.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--pink),var(--bub));background-size:cover;background-position:center;display:grid;place-items:center;font:2rem Yellowtail,cursive;text-align:center;padding:10px}
+.thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--pink),var(--bub));background-size:cover;background-position:center;display:grid;place-items:center;font:2rem Yellowtail,cursive;text-align:center;padding:10px}
 .thumb.contain{background-size:contain;background-repeat:no-repeat;background-color:var(--lav)}
+.thumb-label,.thumb-hint{position:absolute;z-index:1;bottom:10px;padding:4px 9px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:99px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);font:700 .68rem "Space Mono",monospace;line-height:1.3}
+.thumb-label{left:10px}
+.thumb-hint{right:10px;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.card:hover .thumb-hint,.card:focus-visible .thumb-hint{opacity:1;transform:translateY(0)}
+.thumb-title{display:none}
+.thumb.image-missing{background-image:linear-gradient(135deg,var(--pink),var(--bub))!important;background-size:cover!important}
+.thumb.image-missing .thumb-title{position:absolute;inset:0;display:grid;place-items:center;padding:24px 12px 34px;font:700 clamp(1rem,1.8vw,1.35rem)/1.4 "Space Mono",monospace;color:var(--ink)}
+.image-fallback{min-height:180px;display:grid;place-items:center;padding:24px;border:1px dashed var(--ink2);border-radius:8px;background:linear-gradient(135deg,var(--pink),var(--bub));color:var(--ink);font:700 1rem "Space Mono",monospace;text-align:center}
 .card h3{font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.45;padding:10px 14px 2px}
 .card p{font-size:.9rem;line-height:1.65;opacity:.8;padding:0 14px 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .play::after{content:"▶";display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink)}
@@ -81,17 +91,24 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 #lb[hidden]{display:none}
 .lbwin{width:min(860px,100%);max-height:94vh;max-height:94svh;overflow:auto}
 .lbwin .bar button{margin-left:auto;background:none;border:0;color:inherit;font:inherit;font-size:1.2rem;cursor:pointer}
-#lbm{aspect-ratio:16/9;display:grid;place-items:center;background:var(--lav);border-radius:8px;overflow:hidden;font:2rem Yellowtail,cursive;text-align:center;padding:8px}
+#lbm{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,var(--lav),color-mix(in srgb,var(--pink) 28%,var(--lav)));border:1px solid var(--bub);border-radius:10px;overflow:hidden;font:2rem Yellowtail,cursive;text-align:center;padding:8px}
 #lbm iframe{width:100%;height:100%;border:0}
-#lbm img{width:100%;height:100%;object-fit:contain}
+#lbm img{display:block;width:100%;height:100%;object-fit:contain}
+#lbm:has(>img){aspect-ratio:auto;min-height:0;padding:12px}
+#lbm:has(>img) img{width:100%;height:auto;max-height:64svh}
 #lbm:has(.shots){aspect-ratio:auto;background:none;padding:0}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
-.shots img{height:auto;border-radius:6px}
+.shots img{width:100%;max-height:64svh;object-fit:contain;border:1px solid var(--bub);border-radius:8px;background:var(--lav)}
+.detail-kicker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;color:var(--ink2);font:700 .75rem "Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.detail-kicker span{padding:3px 8px;border-radius:99px;background:var(--lav)}
+.detail-block{padding:18px 4px 0}
+.lb-description{font-size:1.02rem;line-height:1.8}
+.lb-actions{margin-top:12px}
 .lbnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
 .card[hidden]{display:none}
 /* folders */
 .folders{max-width:900px;width:100%;margin:34px auto 0;padding-top:28px}
-.folder{position:relative;display:flex;align-items:baseline;gap:14px;height:132px;margin-top:-36px;padding:16px 8% 0;text-decoration:none;background:var(--fc);border-radius:26px 26px 0 0;filter:drop-shadow(0 -3px 6px var(--shadow));transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.folder{position:relative;display:flex;align-items:baseline;gap:14px;height:132px;margin-top:-36px;padding:16px 8% 0;text-decoration:none;background:var(--fc);border-radius:26px 26px 0 0;filter:drop-shadow(0 -3px 6px var(--shadow));transform-origin:bottom center;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
 .folder:first-child{margin-top:0}
 .folder::before{content:"";position:absolute;top:-26px;left:5%;width:46%;height:32px;background:var(--fc);border-radius:22px 22px 0 0}
 .folder:nth-child(even)::before{left:auto;right:5%}
@@ -105,9 +122,16 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .folder small{opacity:.75}
 .folder:hover,.folder:focus-visible{transform:translateY(-14px)}
 .folder:active{transform:translateY(-22px)}
-#cat{position:fixed;inset:0;z-index:30;overflow:auto;padding:80px 5vw 70px;background:var(--paper) radial-gradient(circle at 85% 0,color-mix(in srgb,var(--pink) 45%,transparent),transparent 40%);animation:up .3s ease}
+#folders{isolation:isolate}
+.folder.opening{z-index:3;animation:folder-open .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes folder-open{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-22px) scale(1.055) rotate(-1deg)}100%{transform:translateY(-10px) scale(1.025)}}
+#cat{position:fixed;inset:0;z-index:30;overflow:auto;padding:84px clamp(12px,4vw,48px) 70px;background:radial-gradient(circle at 85% 0,color-mix(in srgb,var(--pink) 42%,transparent),transparent 38%),var(--paper);animation:folder-reveal .58s cubic-bezier(.2,.75,.2,1) both}
 #cat[hidden]{display:none}
-@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes folder-reveal{0%{opacity:0;transform:translateY(30px) scale(.965);filter:blur(7px)}68%{opacity:1;transform:translateY(-3px) scale(1.005);filter:blur(0)}100%{transform:translateY(0) scale(1)}}
+.cat-sheet{position:relative;width:min(1320px,100%);min-height:calc(100svh - 176px);margin:0 auto;padding:clamp(20px,3vw,38px);border:1px solid color-mix(in srgb,var(--ink) 25%,var(--bub));border-radius:8px 18px 14px 14px;background:repeating-linear-gradient(0deg,transparent 0 35px,color-mix(in srgb,var(--bub) 22%,transparent) 35px 36px),var(--win);box-shadow:0 18px 50px var(--shadow)}
+.cat-sheet::before{content:"KAWINTIDA  ·  PORTFOLIO ARCHIVE";position:absolute;top:-20px;left:22px;padding:5px 14px 4px;border:1px solid color-mix(in srgb,var(--ink) 25%,var(--bub));border-bottom:0;border-radius:9px 9px 0 0;background:var(--lav);color:var(--ink);font:700 .68rem "Space Mono",monospace;letter-spacing:.06em}
+.cat-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;color:var(--ink2);font:700 .72rem "Space Mono",monospace;letter-spacing:.04em}
+.cat-topline span:last-child{text-align:right}
 .back{margin-bottom:22px}
 .grid.one{grid-template-columns:1fr}.grid.one{grid-auto-rows:1fr}.grid.one .feat{display:flex;flex-direction:column}.grid.one .feat>.body{flex:1}
 .feat>.body{min-height:clamp(300px,34vw,440px);min-width:0;padding:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
@@ -157,6 +181,9 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .ph-isl{position:absolute;z-index:2;top:25px;left:50%;transform:translateX(-50%);width:34%;height:24px;border-radius:99px;background:#000}
 @media(max-width:800px){.yt-main{grid-template-columns:minmax(0,1fr)}.yt-side{max-height:none;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.yt-search{display:none}}
 #featured,#skills{min-height:auto}
+#skl{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){#skl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#skl{grid-template-columns:minmax(0,1fr)}}
 .sk p{margin-bottom:12px;font-size:.9rem;line-height:1.6;opacity:.85}
 .fcard{display:block;text-decoration:none;transition:transform .15s}
 .fcard:hover{transform:translate(-2px,-2px)}
@@ -165,6 +192,26 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .fb h3{font-size:1.1rem}
 .fb p{font-size:.88rem;line-height:1.6}
 .fb .mono{font-size:.8rem;opacity:.8}
+/* desktop feel + about window */
+.desk{position:absolute;left:clamp(10px,2vw,28px);top:96px;display:grid;gap:12px;z-index:5}
+.di{width:78px;display:grid;justify-items:center;gap:4px;padding:0;border:0;background:none;color:var(--ink);font:.76rem/1.2 "Space Mono",monospace;text-decoration:none;cursor:pointer;animation:pop .45s cubic-bezier(.3,1.4,.5,1) calc(var(--i)*.09s + .2s) backwards}
+.di b{display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:var(--win);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shadow);font-size:1.5rem;font-weight:400}
+.di:hover b,.di:focus-visible b{animation:wig .5s ease}
+@keyframes wig{25%{transform:translateY(-4px) rotate(-8deg)}75%{transform:translateY(-4px) rotate(8deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px)}}
+.welcome{width:min(360px,100%);margin:26px auto 0;text-align:left;animation:pop .5s cubic-bezier(.3,1.4,.5,1) .5s backwards}
+.welcome .body{padding:12px 16px;font-size:.88rem}
+.typed{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0;animation:type 2.2s steps(29) 1s forwards}
+@keyframes type{to{width:29ch}}
+.cur{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pf{position:relative}
+.stk{position:absolute;z-index:2;display:grid;place-items:center;min-width:46px;height:46px;padding:0 8px;border-radius:14px;background:var(--win);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shadow);font-size:1.4rem;transform:rotate(var(--r));animation:bob 5s ease-in-out var(--d,0s) infinite}
+.stk.tag{background:var(--pink);color:#2b1a55;font:700 .9rem "Space Mono",monospace}
+.tape{position:absolute;z-index:2;top:-12px;left:50%;width:96px;height:28px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--pink) 85%,transparent) 0 8px,color-mix(in srgb,var(--win) 70%,transparent) 8px 16px);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+#aw{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:color-mix(in srgb,var(--ink) 35%,transparent);backdrop-filter:blur(4px)}
+#aw[hidden]{display:none}
+#lb .win,#aw .win{animation:pop .3s cubic-bezier(.3,1.4,.5,1)}
 /* resume + contact */
 .two{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;margin-bottom:20px}
 .exp div{padding:8px 0 8px 18px;border-left:3px solid var(--bub);position:relative}
@@ -182,10 +229,19 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 #prog{flex:0 1 220px;height:6px;border-radius:9px;background:var(--bub);overflow:hidden}
 #prog i{display:block;height:100%;width:0;background:var(--ink)}
 #player span:last-child{margin-left:auto}
-@media(max-width:800px){.stage,.about,.two,.feat>.body,.shots{grid-template-columns:minmax(0,1fr)}.stage{gap:14px}.stage>div:first-child{text-align:center}.flip{width:min(460px,92vw)}.logo,.rail,.dl{display:none}nav{top:8px;left:10px;transform:none;gap:0;padding:4px;max-width:calc(100vw - 88px)}nav a{padding:6px 10px;font-size:.82rem}#theme{top:8px;right:8px}#player span:last-child{display:none}.feat .thumb{min-height:clamp(220px,55vw,360px)}.folders{margin-top:24px}.folder{min-height:112px;height:auto;padding:16px 7% 0}.folder b{font-size:clamp(.92rem,4vw,1.35rem)}}
+@media(max-width:800px){.stage,.about,.two,.feat>.body,.shots{grid-template-columns:minmax(0,1fr)}.stage{gap:14px;padding-left:5vw}.stage>div:first-child{text-align:center}.flip{width:min(460px,92vw)}.logo,.rail,.dl{display:none}nav{top:8px;left:10px;transform:none;gap:0;padding:4px;max-width:calc(100vw - 88px)}nav a{padding:6px 10px;font-size:.82rem}#theme{top:8px;right:8px}#player span:last-child{display:none}.feat .thumb{min-height:clamp(220px,55vw,360px)}.folders{margin-top:24px}.folder{min-height:112px;height:auto;padding:16px 7% 0}.folder b{font-size:clamp(.92rem,4vw,1.35rem)}.about{gap:24px}.pf{width:min(280px,78vw)}#cat{padding-top:76px}.cat-sheet{min-height:calc(100svh - 150px);padding:22px 16px}.cat-sheet::before{left:14px}.cat-topline{font-size:.64rem}}
+@media(max-width:560px){.pf{width:min(240px,72vw)}.photo{max-height:300px}}
 @media(max-width:800px) and (orientation:portrait){.stage{padding-top:100px;padding-bottom:56px}.name{font-size:clamp(3rem,14vw,5rem)}.cta{margin-top:20px}}
-@media(max-width:950px) and (max-height:500px) and (orientation:landscape){section{min-height:auto;padding:76px 5vw 64px}#home .stage{min-height:100vh;min-height:100svh;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:70px 5vw 48px}.stage>div:first-child{text-align:center}.name{font-size:clamp(2.4rem,7vw,4rem)}.flip{width:min(42vw,340px)}.cta{margin-top:12px}.btn{padding:9px 18px}nav{top:6px}#theme{top:6px}#player{height:42px;gap:8px;padding:0 14px;font-size:.7rem}#prog{flex:1 1 80px}.feat>.body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feat .thumb{min-height:220px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cat,.reel,.flip,.fl{animation:none}.flip,.folder{transition:none}}
+@media(max-width:950px) and (max-height:500px) and (orientation:landscape){section{min-height:auto;padding:76px 5vw 64px}#home .stage{min-height:100vh;min-height:100svh;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:70px 5vw 48px}.stage>div:first-child{text-align:center}.name{font-size:clamp(2.4rem,7vw,4rem)}.flip{width:min(38vw,300px)}.cta{margin-top:12px}.btn{padding:9px 18px}nav{top:6px}#theme{top:6px}#player{height:42px;gap:8px;padding:0 14px;font-size:.7rem}#prog{flex:1 1 80px}.feat>.body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feat .thumb{min-height:220px}}
+/* tablet + phone balance */
+@media(max-width:1180px){.dl{display:none}}
+@media(max-width:1100px){.logo,.rail{display:none}nav{max-width:calc(100vw - 220px)}nav a{padding:6px 10px}}
+@media(max-width:900px) and (min-height:501px),(max-width:1100px) and (orientation:portrait){.stage{grid-template-columns:minmax(0,1fr);padding-left:5vw;gap:18px}.desk{position:static;grid-auto-flow:column;justify-content:center;gap:10px}.flip{width:min(520px,88vw)}}
+@media(max-width:800px){nav{max-width:calc(100vw - 106px)}}
+@media(max-width:600px){.desk,.fl{display:none}.name::after{display:none}}
+@media(max-width:600px) and (max-height:740px) and (orientation:portrait){#home .stage{gap:8px;padding-top:84px;padding-bottom:52px}.welcome{display:none}.name{font-size:clamp(2.8rem,13vw,4.2rem)}.cta{margin-top:12px}.flip{width:min(400px,78vw)}}
+@media(max-width:950px) and (max-height:500px) and (orientation:landscape){.desk,.welcome,.fl{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#cat,.folder.opening,.reel,.flip,.fl,.di,.welcome,.cur,.stk,#lb .win,#aw .win{animation:none}.typed{width:auto;animation:none}.flip,.folder{transition:none}}
 </style>
 </head>
 <body>
@@ -201,12 +257,20 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 
 <section id="home">
   <div class="stage">
+    <div class="desk" role="navigation" aria-label="Desktop">
+      <button class="di" type="button" data-about style="--i:0"><b>📁</b><span>About</span></button>
+      <a class="di" href="#work" style="--i:1"><b>🖼️</b><span>Works</span></a>
+      <a class="di" href="#skills" style="--i:2"><b>🧰</b><span>Skills</span></a>
+      <a class="di" href="#resume" style="--i:3"><b>📄</b><span>Resume</span></a>
+      <a class="di" href="#contact" style="--i:4"><b>✉️</b><span>Contact</span></a>
+    </div>
     <div>
       <p class="mono" style="font-size:.9rem">Hello, I'm TangTang ♡</p>
       <h1 class="name">Kawintida</h1>
       <p class="mono" style="font-size:.85rem">Graphic Designer · Video Editor · Creative Thinker</p>
       <p style="margin-top:6px">Creating visuals, content &amp; digital experiences.</p>
       <div class="cta"><a class="btn" href="#work">▶ View My Works</a><a class="btn pri" href="%E0%B8%81%E0%B8%A7%E0%B8%B4%E0%B8%99%E0%B8%98%E0%B8%B4%E0%B8%94%E0%B8%B2%20%E0%B8%9B%E0%B8%B1%E0%B8%8D%E0%B8%8D%E0%B8%B2%E0%B8%8A%E0%B8%B1%E0%B8%A2%20Resume.pdf">⬇ Download Resume (PDF)</a></div>
+      <div class="win welcome"><div class="bar">★ welcome.txt<i>_ □ ×</i></div><div class="body mono"><span class="typed">Welcome to my creative space!</span><span class="cur">_</span></div></div>
     </div>
     <div class="mid">
       <img class="fl" style="left:2%;top:-6%;--r:-10deg;--d:0s" src="data:image/webp;base64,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" alt="Adobe Photoshop">
@@ -296,19 +360,22 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 
 <section id="about">
   <div class="about">
-    <div>
-      <div class="win"><div class="bar">★ About Me<i>_ □ ×</i></div>
-        <div class="body about-info">
-          <h2>Kawintida Panyachai</h2>
-          <p><b>นางสาว กวินธิดา ปัญญาชัย</b></p>
-          <p>เกิด 5 พฤศจิกายน 2546 ปัจจุบันจบระดับปริญญาตรี มหาวิทยาลัยพะเยา คณะเทคโนโลยีสารสนเทศและการสื่อสาร สาขาคอมพิวเตอร์กราฟิกและมัลติมีเดีย มีความสนใจเรื่องการอัพเดตข่าวสารต่างๆ ตัดต่อภาพและวิดีโอ เป็นคนตรงต่อเวลาและสามารถทำงานได้ไม่รู้จักเหนื่อยและพร้อมเก็บประสบการณ์และเรียนรู้สิ่งใหม่ๆ และสามารถปรับตัวเข้าหาคนในทีมได้ดี</p>
-          <p><b>MBTI:</b> INFP</p>
-          <p><b>Email:</b> <a href="mailto:kawintida323@gmail.com">kawintida323@gmail.com</a></p>
-          <p><b>Phone:</b> <a href="tel:0615139372">0615139372</a></p>
-        </div>
+    <div class="win"><div class="bar">★ About Me<i>_ □ ×</i></div>
+      <div class="body about-info">
+        <h2>Kawintida Panyachai</h2>
+        <p><b>นางสาว กวินธิดา ปัญญาชัย</b></p>
+        <p>จบระดับปริญญาตรี มหาวิทยาลัยพะเยา สาขาคอมพิวเตอร์กราฟิกและมัลติมีเดีย มีความสนใจเรื่องการอัพเดตข่าวสารต่างๆ ตัดต่อภาพและวิดีโอ</p>
+        <p style="margin-top:16px"><button class="btn pri" type="button" data-about>More About Me ▸</button></p>
       </div>
     </div>
-    <img class="photo" src="Tangtang.jpg" alt="ภาพถ่ายของกวินธิดา">
+    <div class="pf">
+      <img class="photo" src="Tangtang.jpg" alt="ภาพถ่ายของกวินธิดา">
+      <span class="tape"></span>
+      <span class="stk" style="left:-12px;top:10%;--r:-12deg">⭐</span>
+      <span class="stk" style="right:-10px;top:26%;--r:10deg;--d:-1.4s">💜</span>
+      <span class="stk" style="right:6%;bottom:9%;--r:8deg;--d:-2.2s">🎧</span>
+      <span class="stk tag" style="left:6%;bottom:-14px;--r:-5deg;--d:-.8s">TangTang ♡</span>
+    </div>
   </div>
 </section>
 
@@ -358,10 +425,26 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
   <p style="margin-top:28px;font:2rem Yellowtail,cursive">Thank you for visiting! ♡</p>
 </section>
 
-<div id="cat" hidden><a class="btn back" href="#work">← Back to Work</a><h2 id="ct"></h2><p class="sub" id="cd"></p><div id="ci"></div><div id="subfilters" class="chips" role="group" aria-label="กรองผลงาน Graphic Design" hidden></div><p class="sub" id="sub-empty" hidden></p><div id="ytm" hidden></div><div class="grid" id="cg"></div></div>
+<div id="cat" hidden><div class="cat-sheet">
+  <div class="cat-topline"><span id="cfile">PORTFOLIO FILE · 01</span><span>SELECTED WORKS · 2026</span></div>
+  <a class="btn back" href="#work">← Back to Work</a><h2 id="ct"></h2><p class="sub" id="cd"></p>
+  <div id="ci"></div><div id="subfilters" class="chips" role="group" aria-label="กรองผลงาน Graphic Design" hidden></div><p class="sub" id="sub-empty" hidden></p><div id="ytm" hidden></div><div class="grid" id="cg"></div>
+</div></div>
+
+<div id="aw" hidden role="dialog" aria-modal="true" aria-label="About Me"><div class="win lbwin"><div class="bar">★ About Me · kawintida.exe<button id="awx" aria-label="ปิด">×</button></div>
+  <div class="body about-info">
+    <h2>Kawintida Panyachai</h2>
+    <p><b>นางสาว กวินธิดา ปัญญาชัย</b></p>
+    <p>เกิด 5 พฤศจิกายน 2546 ปัจจุบันจบระดับปริญญาตรี มหาวิทยาลัยพะเยา คณะเทคโนโลยีสารสนเทศและการสื่อสาร สาขาคอมพิวเตอร์กราฟิกและมัลติมีเดีย มีความสนใจเรื่องการอัพเดตข่าวสารต่างๆ ตัดต่อภาพและวิดีโอ เป็นคนตรงต่อเวลาและสามารถทำงานได้ไม่รู้จักเหนื่อยและพร้อมเก็บประสบการณ์และเรียนรู้สิ่งใหม่ๆ และสามารถปรับตัวเข้าหาคนในทีมได้ดี</p>
+    <p><b>MBTI:</b> INFP</p>
+    <p><b>Email:</b> <a href="mailto:kawintida323@gmail.com">kawintida323@gmail.com</a></p>
+    <p><b>Phone:</b> <a href="tel:0615139372">0615139372</a></p>
+    <h3 style="margin:18px 0 6px">Timeline · เส้นทางของฉัน</h3>
+    <div class="exp" id="tl"></div>
+  </div></div></div>
 
 <div id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged Work"><div class="win lbwin"><div class="bar">★ Enlarged Work<button id="lbx" aria-label="ปิด">×</button></div>
-  <div class="body"><div id="lbm"></div><h3 id="lbt" style="margin-top:12px"></h3><p id="lbd" style="margin:4px 0 12px"></p><div id="lbmeta" style="margin-bottom:12px"></div><div id="lbl"></div>
+  <div class="body"><div id="lbm"></div><div class="detail-block"><div class="detail-kicker" id="lbcontext"></div><h3 id="lbt" style="margin-top:4px"></h3><p id="lbd" class="lb-description" style="margin:4px 0 12px"></p><div id="lbmeta"></div><div id="lbl" class="lb-actions"></div></div>
   <div class="lbnav"><button class="chip" id="lbp" aria-label="ก่อนหน้า">❮</button><span id="lbc" class="mono"></span><button class="chip" id="lbn" aria-label="ถัดไป">❯</button></div></div></div></div>
 
 <div id="player"><button id="play" aria-label="เล่น/หยุดเพลง">▶</button><span>Dream Bigger ♫</span><div id="prog"><i></i></div><span>KAWINTIDA PORTFOLIO 2026 ♡</span></div>
@@ -387,12 +470,15 @@ const CATS=[
  {t:"Video Shot 2",d:"Video Shot ระหว่างฝึกงาน",yt:"T5yZjbj0whY",tag:"Video Shot",subcategory:"video-shots"},
  {t:"10ล้านวิว!! #คองเพิ่ง",result:"ยอดชมครบ 10 ล้านวิว",d:"Video Shot ระหว่างฝึกงาน",yt:"5G6fDHzMoYA",tag:"Video Shot",subcategory:"video-shots"},
  {t:"Video Shot 4",d:"Video Shot ระหว่างฝึกงาน",yt:"yu3ZOPs-_5k",tag:"Video Shot",subcategory:"video-shots"},
- {t:"คําว่าฮักมันเฮี่ยถิ่มไส - #มนต์แคนแก่นคูน",d:"Video Shot ระหว่างฝึกงาน",yt:"JQCQsLx6un8",tag:"Video Shot",subcategory:"video-shots"}]},
+ {t:"คําว่าฮักมันเฮี่ยถิ่มไส - #มนต์แคนแก่นคูน",d:"Video Shot ระหว่างฝึกงาน",yt:"JQCQsLx6un8",tag:"Video Shot",subcategory:"video-shots"},
+ {t:"ตาๆต้องซื้อแว่นแล้วบ่เน้อออ #ศิริพรอำไพพงษ์",d:"คลิปสั้น Video Shot",tag:"Video Shot",subcategory:"video-shots"}]},
 {id:"graphic",name:"Graphic Design",tag:"Graphic",desc:"Thumbnail, Artwork & Visual Content",subcategories:[{id:"thumbnail",label:"YouTube Thumbnail",mock:1},{id:"fan-art",label:"Fan Art / Birthday Artwork"},{id:"logo-package",label:"Logo / package"}],info:{role:"Graphic Designer / Visual Content Creator",did:["YouTube Thumbnail","Fan Art / Birthday Artwork","Social Media Visuals","Content Design"],tools:["Photoshop","Illustrator","Procreate","Canva"]},items:[
  {t:"Free talk 2",d:"ทำThumbnailยูทูปช่องKurumi Maki Ch.",tag:"Thumbnail",subcategory:"thumbnail",img:"Ep2.png"},
  {t:"Free talk 1",d:"ทำThumbnailยูทูปช่องKurumi Maki Ch.",tag:"Thumbnail",subcategory:"thumbnail",img:"Ep1.png"},
  {t:"งานกราฟิกเกม Valorant และสงครามส่งด่วน",d:"Thumbnail / YouTube Content · ช่อง Mr Zane",tag:"Thumbnail",subcategory:"thumbnail",img:"valo2.png",url:"https://www.youtube.com/live/WLczOHtClmM"},
  {t:"Gartic Phone Thumbnail",d:"สำหรับช่อง Moonlight Ch.",tag:"Thumbnail",subcategory:"thumbnail",img:"gartic%20phone.png"},
+ {t:"ปิดเทอม Goodbye สมุดหนังสือ",d:"ทำThumbnailยูทูปช่อง Mikhail_Ceris",tag:"Thumbnail",subcategory:"thumbnail",img:"work-images/thumbnail-mikhail-summer.jpg"},
+ {t:"วันคริสต์มาสนี้ทำไรกัน?",d:"ทำThumbnailยูทูปช่อง Mikhail_Ceris",tag:"Thumbnail",subcategory:"thumbnail",img:"work-images/thumbnail-mikhail-christmas.jpg"},
  {t:"วิญญาณในหมอกแห่งบ้านแบล็กฟอเรสต์",d:"YouTube Thumbnail · สถานีเสียงหลังตีสาม",tag:"Thumbnail",subcategory:"thumbnail",img:"work-images/thumbnail-haunted-forest.png",fit:"contain"},
  {t:"ของขวัญจากคนข้างบ้าน",d:"YouTube Thumbnail · สถานีเสียงหลังตีสาม",tag:"Thumbnail",subcategory:"thumbnail",img:"work-images/thumbnail-neighbors-gift.png",fit:"contain"},
  {t:"บันทึกในโรงพยาบาลร้าง",d:"YouTube Thumbnail · สถานีเสียงหลังตีสาม",tag:"Thumbnail",subcategory:"thumbnail",img:"work-images/thumbnail-abandoned-hospital.png",fit:"contain"},
@@ -411,9 +497,9 @@ const CATS=[
  {t:"บ้านนี้มีรัก x Runningman 600EP",d:"ทำคลิปฉลองครบ600EPรายการ Runningman วาไรตี้ดังประเทศเกาหลี",yt:"oghrX2_LAAk",subcategory:"video"},
  {...GMMK,subcategory:"video"},
  {t:"โปรโหมดดิสของหนิ่งเอ๋อ",d:"ทำให้ช่องยูทูปหนิ่งเอ๋อ🐬 1ในวีทูบโปรเจกต์วีทูเบอร์ สังกัด นอกทะเล (ชื่อยังไม่เป็นทางการ)",yt:"3bqhz-SHofc",tag:"Video Shot",subcategory:"video-shot"},
- {t:"คําว่าฮักมันเฮี่ยถิ่มไส - #มนต์แคนแก่นคูน",d:"คลิปสั้น Video Shot",yt:"JQCQsLx6un8",tag:"Video Shot",subcategory:"video-shot"},
- {t:"10ล้านวิว!! #คองเพิ่ง",result:"ยอดชมครบ 10 ล้านวิว",d:"คลิปสั้น Video Shot",yt:"5G6fDHzMoYA",tag:"Video Shot",subcategory:"video-shot"},
- {t:"ตาๆต้องซื้อแว่นแล้วบ่เน้อออ #ศิริพรอำไพพงษ์",d:"คลิปสั้น Video Shot",tag:"Video Shot",subcategory:"video-shot"}]},
+ {t:"Video Shot 5",d:"คลิปสั้น Video Shot",yt:"9V1wvRZAjWs",tag:"Video Shot",subcategory:"video-shot"},
+ {t:"Video Shot 6",d:"คลิปสั้น Video Shot",yt:"zFOqJ41CHnM",tag:"Video Shot",subcategory:"video-shot"},
+ {t:"Video Shot 7",d:"คลิปสั้น Video Shot",yt:"Rv4X11Ui6tQ",tag:"Video Shot",subcategory:"video-shot"}]},
 {id:"web",name:"AI-Assisted Web Project",tag:"Web",desc:"AI-Assisted Web Project",feature:1,items:[
  {t:"TypeRoast",featured:1,role:"ออกแบบและพัฒนาเว็บ (AI-Assisted)",tools:["HTML","Supabase","Claude"],result:"เว็บฝึกพิมพ์ 3 ภาษา (เกาหลี จีน ญี่ปุ่น) ตั้งแต่ฝึกทีละแป้นจนถึงด่าน Hell Roast",d:"เว็บฝึกพิมพ์ธีมคาเฟ่ที่เริ่มจากฝึกทีละแป้น ไปจนถึงพิมพ์เป็นประโยค และท้าทายด่าน Hell Roast",imgs:["typeroast-korean.png","typeroast-chinese.png","typeroast-japanese.png"],url:"https://sasaloth.github.io/TypeRoast/",cta:"ลองเล่น TypeRoast ↗"},MEW]}
 ];
@@ -448,14 +534,18 @@ const card=(w,c,i)=>{
   const thumbClass=`thumb${w.yt?" play":""}${w.fit==="contain"?" contain":""}`;
   const thumbStyle=bg?`background-image:${bg};${w.fit==="contain"?"background-size:contain;background-repeat:no-repeat;background-color:var(--lav);":""}`:"";
   if(c.feature)return `<div class="win feat"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${bg?"":w.t}</div><div class="ft">${w.sub?`<p class="mono">${w.sub}</p>`:""}<h3>${w.t}</h3><p>${w.d}</p>${meta(w)}${w.url?`<a class="btn" href="${w.url}" target="_blank" rel="noopener">${w.cta||"เปิดดู ↗"}</a>`:""}</div></div></div>`;
-  return `<div class="card win" role="button" tabindex="0" data-i="${i}" data-subcategory="${w.subcategory||""}"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${bg?"":w.t}</div><h3>${w.t}</h3><p>${w.d}</p></div></div>`;
+  return `<div class="card win" role="button" tabindex="0" data-i="${i}" data-subcategory="${w.subcategory||""}"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${bg?"":w.t}${bg?`<span class="thumb-title" aria-hidden="true">${w.t}</span>`:""}<span class="thumb-label" aria-hidden="true">${w.tag||c.tag}</span><span class="thumb-hint" aria-hidden="true">เปิดแฟ้ม ↗</span></div><h3>${w.t}</h3><p>${w.d}</p></div></div>`;
 };
 const chips=l=>`<div class="chips">${l.map(s=>`<span class="chip" style="cursor:default">${s}</span>`).join("")}</div>`;
 const info=c=>{if(!c.info)return"";const f=c.info;return `<div class="win" style="margin-bottom:22px"><div class="bar">★ ${c.name}<i>_ □ ×</i></div><div class="body">${f.blurb?`<p>${f.blurb}</p>`:""}${f.role?`<p><b>Role</b> · ${f.role}</p>`:""}${f.did?`<p style="margin-top:10px"><b>What I Did</b></p>${chips(f.did)}`:""}${f.tools?`<p style="margin-top:10px"><b>Tools</b></p>${chips(f.tools)}`:""}</div></div>`};
 const show=(c,i)=>{
   const n=c.items.length;i=(i+n)%n;cur={c,i};const w=c.items[i],href=w.url||(w.yt?Y+w.yt:null);
   $("#lbm").innerHTML=w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}${w.start?`?start=${w.start}`:""}" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.imgs?`<div class="shots">${w.imgs.map(s=>`<img src="${s}" alt="${w.t}">`).join("")}</div>`:w.img?`<img src="${w.img}" alt="${w.t}">`:w.t;
-  $("#lbt").textContent=w.t;$("#lbd").textContent=w.d;$("#lbmeta").innerHTML=meta(w);$("#lbc").textContent=`${i+1} / ${n}`;
+  const sub=c.subcategories&&c.subcategories.find(s=>s.id===w.subcategory);
+  $("#lbcontext").innerHTML=`<span>${c.name}</span>${sub?`<span>${sub.label}</span>`:""}<span>WORK ${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}</span>`;
+  $("#lbt").textContent=w.t;$("#lbd").textContent=w.d;
+  $("#lbmeta").innerHTML=meta(w)|| (c.info?`${c.info.role?`<p><b>Role</b> · ${c.info.role}</p>`:""}${c.info.tools?`<p><b>Tools</b></p>${chips(c.info.tools)}`:""}`:"");
+  $("#lbc").textContent=`${i+1} / ${n}`;
   $("#lbl").innerHTML=href?`<a class="btn" href="${href}" target="_blank" rel="noopener">${w.cta||"เปิดดูต้นฉบับ ↗"}</a>`:"";
   $("#lb").hidden=false;$("#lbx").focus();
 };
@@ -464,8 +554,9 @@ $("#cg").onclick=e=>{const k=e.target.closest(".card");if(k&&cat)show(cat,+k.dat
 $("#cg").onkeydown=e=>{const k=e.target.closest(".card");if(k&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(cat,+k.dataset.i)}};
 $("#lbx").onclick=hide;$("#lbp").onclick=()=>show(cur.c,cur.i-1);$("#lbn").onclick=()=>show(cur.c,cur.i+1);
 $("#lb").onclick=e=>{if(e.target.id==="lb")hide()};
-const chk=(r=$("#cat"))=>r.querySelectorAll('[style*="url("]:not([data-ck])').forEach(el=>{el.dataset.ck=1;const m=/url\(['"]?([^'")]+)/.exec(el.getAttribute("style"));if(!m)return;const i=new Image();i.onerror=()=>{el.style.removeProperty("background-image");if(el.dataset.t&&!el.textContent.trim())el.textContent=el.dataset.t};i.src=m[1]});
+const chk=(r=$("#cat"))=>r.querySelectorAll('[style*="url("]:not([data-ck])').forEach(el=>{el.dataset.ck=1;const m=/url\(['"]?([^'")]+)/.exec(el.getAttribute("style"));if(!m)return;const i=new Image();i.onerror=()=>{el.style.removeProperty("background-image");if(el.classList.contains("thumb"))el.classList.add("image-missing");else if(el.dataset.t&&!el.textContent.trim())el.textContent=el.dataset.t};i.src=m[1]});
 new MutationObserver(()=>chk()).observe($("#cat"),{childList:true,subtree:true});
+$("#lbm").addEventListener("error",e=>{if(e.target instanceof HTMLImageElement){const fallback=document.createElement("div");fallback.className="image-fallback";fallback.textContent=e.target.alt||"Image unavailable";e.target.replaceWith(fallback)}},true);
 const bgOf=w=>{const im=w.img||(w.imgs&&w.imgs[0]);return im?`background-image:url('${im}');${w.fit==="contain"?"background-size:contain;background-repeat:no-repeat;background-color:var(--lav);":""}`:""};
 const renderPhone=L=>{
   const slots=cat.subcategories.find(s=>s.id===ytSub).slots||0;L=[...L];while(L.length<slots)L.push({w:{t:"Video Shot",d:""}});
@@ -496,10 +587,22 @@ $("#subfilters").onclick=e=>{
   if(button)filterGraphic(button.dataset.filter);
 };
 $("#folders").innerHTML=CATS.map(c=>`<a class="folder" href="#cat-${c.id}"><b>${c.name}</b><small>${c.items.length} ${c.items.length>1?"works":"work"} ↗</small></a>`).join("");
+let folderTimer=null,openingFolder=null;
+$("#folders").addEventListener("click",e=>{
+  const folder=e.target.closest(".folder");
+  if(!folder||location.hash===folder.hash)return;
+  e.preventDefault();
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){location.hash=folder.hash;return}
+  if(folderTimer)clearTimeout(folderTimer);
+  if(openingFolder)openingFolder.classList.remove("opening");
+  openingFolder=folder;folder.classList.add("opening");
+  folderTimer=setTimeout(()=>{location.hash=folder.hash;folder.classList.remove("opening");openingFolder=null;folderTimer=null},170);
+});
 const route=()=>{
   const c=CATS.find(x=>"#cat-"+x.id===location.hash);cat=c||null;hide();
   $("#cat").hidden=!c;document.body.style.overflow=c?"hidden":"";
   if(!c)return;
+  $("#cfile").textContent=`PORTFOLIO FILE · ${String(CATS.indexOf(c)+1).padStart(2,"0")} / ${String(CATS.length).padStart(2,"0")}`;
   $("#ct").textContent=c.name;$("#cd").textContent=c.desc;
   $("#ci").innerHTML=info(c);$("#cg").className="grid"+(c.feature?" one":"");$("#cg").innerHTML=c.items.map((w,i)=>card(w,c,i)).join("");
   $("#subfilters").hidden=!c.subcategories;
@@ -537,6 +640,24 @@ $("#play").onclick=()=>{
 
 $("#fg").innerHTML=CATS.flatMap(c=>c.items.filter(w=>w.featured).map(w=>({w,c}))).filter((x,i,l)=>l.findIndex(y=>y.w===x.w)===i).map(({w,c})=>{const bg=bgOf(w);return `<a class="win fcard" href="#cat-${c.id}"><div class="bar">★ Featured<i>_ □ ×</i></div><div class="fthumb" data-t="${w.t}" style="${bg}">${bg?"":w.t}</div><div class="fb"><h3>${w.t}</h3>${meta(w)}<span class="mono">ดูโปรเจกต์ ↗</span></div></a>`}).join("");
 chk($("#fg"));
+
+// ===== About window + timeline + taskbar clock =====
+const TL=[["2559","เริ่มทำช่อง YouTube ส่วนตัว SaSaloth's","ตัดต่อในสิ่งที่ตนเองกำลังสนใจขณะนั้น"],
+ ["2562 – 2565","โรงเรียนลำปางกัลยาณี","มัธยมศึกษาตอนปลาย"],
+ ["2564","แอดมินเพจ Umkijoon_support","และร่วมทำ Umkijoon Thai Fans Project (ก.ย. 2564)"],
+ ["2565 – 2569","มหาวิทยาลัยพะเยา","ปริญญาตรี สาขาคอมพิวเตอร์กราฟิกและมัลติมีเดีย"],
+ ["2567","Graphic Design and Editor ช่อง Moonlight Ch.",""],
+ ["มกราคม 2568","เริ่มทำกราฟิกวันเกิดศิลปินที่เพจ Saslothartwork",""],
+ ["3 พ.ย. 2568 – 20 ก.พ. 2569","ฝึกงาน GMM Grammy","Graphic Design and Music Creators"],
+ ["เมษายน 2569","โปรเจกต์วีทูเบอร์ สังกัด นอกทะเล","Graphic Design and Video Editor"],
+ ["มิถุนายน 2569","ช่อง สถานีเสียงหลังตีสาม","Creative Content Producer"],
+ ["10 ตุลาคม 2569","เว็บ mew lalita Day","เว็บไซต์แฟนคลับธีมไอดอลคาเฟ่"]];
+$("#tl").innerHTML=TL.map(([d,t,s])=>`<div><small>${d}</small><h3>${t}</h3>${s?`<p>${s}</p>`:""}</div>`).join("");
+const aw=$("#aw"),openAbout=()=>{aw.hidden=false;$("#awx").focus()},closeAbout=()=>{aw.hidden=true};
+document.querySelectorAll("[data-about]").forEach(b=>b.onclick=openAbout);
+$("#awx").onclick=closeAbout;aw.onclick=e=>{if(e.target===aw)closeAbout()};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!aw.hidden)closeAbout()});
+const clk=()=>{$("#player span:last-child").textContent="KAWINTIDA PORTFOLIO 2026 ♡ · "+new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})};clk();setInterval(clk,30000);
 </script>
 </body>
 </html>
