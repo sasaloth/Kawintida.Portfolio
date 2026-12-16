@@ -81,6 +81,7 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .thumb-hint{right:10px;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
 .card:hover .thumb-hint,.card:focus-visible .thumb-hint{opacity:1;transform:translateY(0)}
 .thumb-title{display:none}
+.thumb-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1c1630}
 .thumb.image-missing{background-image:linear-gradient(135deg,var(--pink),var(--bub))!important;background-size:cover!important}
 .thumb.image-missing .thumb-title{position:absolute;inset:0;display:grid;place-items:center;padding:24px 12px 34px;font:700 clamp(1rem,1.8vw,1.35rem)/1.4 "Space Mono",monospace;color:var(--ink)}
 .image-fallback{min-height:180px;display:grid;place-items:center;padding:24px;border:1px dashed var(--ink2);border-radius:8px;background:linear-gradient(135deg,var(--pink),var(--bub));color:var(--ink);font:700 1rem "Space Mono",monospace;text-align:center}
@@ -93,6 +94,8 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .lbwin .bar button{margin-left:auto;background:none;border:0;color:inherit;font:inherit;font-size:1.2rem;cursor:pointer}
 #lbm{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(135deg,var(--lav),color-mix(in srgb,var(--pink) 28%,var(--lav)));border:1px solid var(--bub);border-radius:10px;overflow:hidden;font:2rem Yellowtail,cursive;text-align:center;padding:8px}
 #lbm iframe{width:100%;height:100%;border:0}
+#lbm video{display:block;width:100%;height:100%;max-height:64svh;object-fit:contain;background:#1c1630}
+#lbm:has(>video){aspect-ratio:16/9;padding:0}
 #lbm.tiktok{aspect-ratio:9/16;width:min(325px,100%);height:min(64svh,578px);margin:0 auto;padding:0}
 #lbm img{display:block;width:100%;height:100%;object-fit:contain}
 #lbm:has(>img){aspect-ratio:auto;min-height:0;padding:12px}
@@ -153,6 +156,7 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .yt-av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bub)}
 .yt-main{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;padding:18px;background:var(--lav)}
 .yt-player{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#1c1630 center/cover no-repeat;display:grid;place-items:center;font:clamp(1.4rem,3vw,2.2rem) Yellowtail,cursive;color:#fff;text-align:center;padding:12px}
+.yt-local-video{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;background:#1c1630}
 .yt-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border:0;border-radius:16px;background:rgba(20,15,35,.65);color:#fff;font-size:28px;cursor:pointer}
 .yt-pbtn:hover{background:rgba(20,15,35,.85)}
 .yt-ctrl{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 10px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:.85rem}
@@ -167,6 +171,7 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .yt-side{display:grid;gap:14px;align-content:start;max-height:560px;overflow:auto}
 .yt-item{display:grid;gap:5px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .yt-thumb{display:grid;place-items:center;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,var(--pink),var(--bub)) center/cover no-repeat;font:1rem Yellowtail,cursive;text-align:center;padding:6px;overflow:hidden}
+.yt-thumb video{width:100%;height:100%;object-fit:cover}
 .yt-item:hover .yt-thumb,.yt-item:focus-visible .yt-thumb{outline:3px solid var(--ink2)}
 .yt-item b{font-size:.9rem;line-height:1.4}
 .yt-item small{opacity:.75}
@@ -175,7 +180,8 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .phone::before{left:-3px;top:20%;height:9%}
 .phone::after{right:-3px;top:28%;height:13%}
 .ph-scr{position:relative;aspect-ratio:9/19;border:6px solid #000;border-radius:42px;overflow:hidden;background:linear-gradient(135deg,var(--pink),var(--bub));display:grid;place-items:center;font:1.6rem Yellowtail,cursive;text-align:center;padding:40px 16px}
-.ph-scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.ph-scr iframe,.ph-scr video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.ph-scr video{object-fit:cover}
 .lz{position:absolute;inset:0;z-index:1;display:grid;place-items:center;border:0;background:#1c1630 center/cover no-repeat;color:#fff;font-size:1.6rem;cursor:pointer}
 .lz span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(20,15,35,.65)}
 .ph-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px) clamp(14px,2vw,28px)}
@@ -498,18 +504,23 @@ const CATS=[
  {t:"Happy Umkijoon Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art",img:"umjoon.jpg",fit:"contain",url:"https://www.instagram.com/p/DXZfuAfk582/"},
  {t:"Happy Jin Kyung Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art",img:"jin%20kyung.jpg",fit:"contain"},
  {t:"Happy Sung Min Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art",img:"sungmin_page-0001.jpg",fit:"contain",url:"https://www.instagram.com/p/DR184SVE_lr/"},
- {t:"Happy Shin Dong Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art",img:"hbd%20shin%20dong.png",fit:"contain"}]},
+ {t:"Happy Shin Dong Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art",img:"hbd%20shin%20dong.png",fit:"contain"},
+ {t:"Happy #mamkathaleeya Day",d:"Artwork วันเกิดคุณฐา · @saslothartwork",tag:"Artwork",subcategory:"fan-art",img:"light/happy-mamkathaleeya.jpg",fit:"contain",url:"https://www.instagram.com/p/DfjhkaVTuHk/"},
+ {t:"Q&A ใครเอ๋อกันไม่มีเหรอก · Logo",d:"โลโก้คลิปจากช่องหนิ่งเอ๋อ · วีทูบโปรเจกต์สังกัดนอกทะเล",tag:"Logo",subcategory:"logo-package",img:"light/ninger-qa-logo.png",fit:"contain"}]},
 {id:"editor",name:"Editor",tag:"Video",desc:"Video Editing, Short-form Content & Visual Storytelling",subcategories:[{id:"video",label:"Video",mock:1},{id:"video-shot",label:"Video Shot",mock:"phone"}],info:{role:"Video Editor / Content Creator",did:["Shorts Editing","Video Storytelling","Fan-made Content","Social Media Video"],tools:["Premiere Pro","CapCut","Aegisub"]},items:[
  {t:"Featured Edit · Q&A ใครเอ๋อกันไม่มีหลอก Ep.1",d:"คลิปจากช่องหนิ่งเอ๋อ · วีทูบโปรเจกต์สังกัดนอกทะเล",yt:"g7m734R0EE4",subcategory:"video"},
  {t:"The Penthouse | Believer",d:"คลิปจากช่อง YouTube SaSaloth's",yt:"k0ehbdxSDhs",subcategory:"video"},
  {t:"บ้านนี้มีรัก x Runningman 600EP",d:"คลิป OPV จากช่อง YouTube SaSaloth's",yt:"hUwWtJxfr70",subcategory:"video"},
  {t:"OPV เธอไม่ได้อยู่คนเดียว (On My Shoulder) | สอดสร้อยมาลา",d:"คลิป OPV จากช่อง YouTube SaSaloth's",yt:"PXcJFqmdTJE",subcategory:"video"},
+ {t:"พูดออกมาได้ · OVP",d:"คลิป OVP",video:"พูดออกมาได้_ovp.mp4",tag:"Video",subcategory:"video"},
+ {t:"น้ำตากามเทพ",d:"คลิปตัดต่อ",video:"น้ำตากามเทพ.mp4",tag:"Video",subcategory:"video"},
  {t:"โปรโหมดดิสของหนิ่งเอ๋อ",d:"คลิปจากช่องหนิ่งเอ๋อ · วีทูบโปรเจกต์สังกัดนอกทะเล",yt:"oghrX2_LAAk",tag:"Video Shot",subcategory:"video-shot"},
  {t:"ขอบคุณที่รอกันนะคะ",d:"คลิปสั้นจากช่องหนิ่งเอ๋อ",yt:"9V1wvRZAjWs",tag:"Video Shot",subcategory:"video-shot"},
  {t:"นอนได้แล้วนะ",d:"คลิปสั้นจากช่องหนิ่งเอ๋อ",yt:"zFOqJ41CHnM",tag:"Video Shot",subcategory:"video-shot"},
  {t:"อย่าลืมมาเล่นกันนะ",d:"คลิปสั้นจากช่องหนิ่งเอ๋อ",yt:"Rv4X11Ui6tQ",tag:"Video Shot",subcategory:"video-shot"},
- {t:"TikTok Video 1",d:"คลิปสั้นจาก TikTok @st_sloth",tiktok:"7673043759046724885",url:"https://www.tiktok.com/@st_sloth/video/7673043759046724885",tag:"Video Shot",subcategory:"video-shot"},
- {t:"TikTok Video 2",d:"คลิปสั้นจาก TikTok @st_sloth",tiktok:"7673373893016505620",url:"https://www.tiktok.com/@st_sloth/video/7673373893016505620",tag:"Video Shot",subcategory:"video-shot"}]},
+ {t:"Chulatutor Test Work",d:"คลิปสั้น · Chulatutor",video:"Chulatutor_Test work.mp4",tag:"Video Shot",subcategory:"video-shot"},
+ {t:"TikTok Video · st_sloth",d:"คลิปสั้นจาก TikTok @st_sloth",tiktok:"7680066013395684628",url:"https://www.tiktok.com/@st_sloth/video/7680066013395684628",tag:"Video Shot",subcategory:"video-shot"},
+ {t:"TikTok Video · st_sloth 2",d:"คลิปสั้นจาก TikTok @st_sloth",tiktok:"7684210981425220885",url:"https://www.tiktok.com/@st_sloth/video/7684210981425220885",tag:"Video Shot",subcategory:"video-shot"}]},
 {id:"web",name:"AI-Assisted Web Project",tag:"Web",desc:"AI-Assisted Web Project",feature:1,items:[
  {t:"TypeRoast",featured:1,role:"ออกแบบและพัฒนาเว็บ (AI-Assisted)",tools:["HTML","Supabase","Claude"],result:"เว็บฝึกพิมพ์ 3 ภาษา (เกาหลี จีน ญี่ปุ่น) ตั้งแต่ฝึกทีละแป้นจนถึงด่าน Hell Roast",d:"เว็บฝึกพิมพ์ธีมคาเฟ่ที่เริ่มจากฝึกทีละแป้น ไปจนถึงพิมพ์เป็นประโยค และท้าทายด่าน Hell Roast",imgs:["typeroast-korean.png","typeroast-chinese.png","typeroast-japanese.png"],url:"https://sasaloth.github.io/TypeRoast/",cta:"ลองเล่น TypeRoast ↗"},MEW]}
 ];
@@ -544,17 +555,18 @@ let cat=null,cur=null,ytSub="",ytKind=1;
 const meta=w=>`${w.role?`<p><b>Role</b> · ${w.role}</p>`:""}${w.tools?`<div class="chips">${w.tools.map(t=>`<span class="chip">${t}</span>`).join("")}</div>`:""}${w.result?`<p><b>ผลลัพธ์</b> · ${w.result}</p>`:""}`;
 const card=(w,c,i)=>{
   const im=w.img||(w.imgs&&w.imgs[0]),bg=im?`url('${im}')`:w.yt?`url('https://img.youtube.com/vi/${w.yt}/hqdefault.jpg')`:"";
-  const thumbClass=`thumb${w.yt||w.tiktok?" play":""}${w.fit==="contain"?" contain":""}`;
+  const thumbClass=`thumb${w.yt||w.tiktok||w.video?" play":""}${w.fit==="contain"?" contain":""}`;
   const thumbStyle=bg?`background-image:${bg};${w.fit==="contain"?"background-size:contain;background-repeat:no-repeat;background-color:var(--lav);":""}`:"";
+  const videoPreview=w.video?`<video class="thumb-video" src="${encodeURI(w.video)}" muted playsinline preload="metadata" aria-hidden="true"></video>`:"";
   if(c.feature)return `<div class="win feat"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${bg?"":w.t}</div><div class="ft">${w.sub?`<p class="mono">${w.sub}</p>`:""}<h3>${w.t}</h3><p>${w.d}</p>${meta(w)}${w.url?`<a class="btn" href="${w.url}" target="_blank" rel="noopener">${w.cta||"เปิดดู ↗"}</a>`:""}</div></div></div>`;
-  return `<div class="card win" role="button" tabindex="0" data-i="${i}" data-subcategory="${w.subcategory||""}"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${bg?"":w.t}${bg?`<span class="thumb-title" aria-hidden="true">${w.t}</span>`:""}<span class="thumb-label" aria-hidden="true">${w.tag||c.tag}</span><span class="thumb-hint" aria-hidden="true">เปิดแฟ้ม ↗</span></div><h3>${w.t}</h3><p>${w.d}</p></div></div>`;
+  return `<div class="card win" role="button" tabindex="0" data-i="${i}" data-subcategory="${w.subcategory||""}"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${videoPreview}${bg?"":w.video?"":w.t}${bg?`<span class="thumb-title" aria-hidden="true">${w.t}</span>`:""}<span class="thumb-label" aria-hidden="true">${w.tag||c.tag}</span><span class="thumb-hint" aria-hidden="true">เปิดแฟ้ม ↗</span></div><h3>${w.t}</h3><p>${w.d}</p></div></div>`;
 };
 const chips=l=>`<div class="chips">${l.map(s=>`<span class="chip" style="cursor:default">${s}</span>`).join("")}</div>`;
 const info=c=>{if(!c.info)return"";const f=c.info;return `<div class="win" style="margin-bottom:22px"><div class="bar">★ ${c.name}<i>_ □ ×</i></div><div class="body">${f.blurb?`<p>${f.blurb}</p>`:""}${f.role?`<p><b>Role</b> · ${f.role}</p>`:""}${f.did?`<p style="margin-top:10px"><b>What I Did</b></p>${chips(f.did)}`:""}${f.tools?`<p style="margin-top:10px"><b>Tools</b></p>${chips(f.tools)}`:""}</div></div>`};
 const show=(c,i)=>{
-  const n=c.items.length;i=(i+n)%n;cur={c,i};const w=c.items[i],href=w.url||(w.yt?Y+w.yt:null);
+  const n=c.items.length;i=(i+n)%n;cur={c,i};const w=c.items[i],href=w.url||(w.yt?Y+w.yt:w.video?encodeURI(w.video):null);
   $("#lbm").classList.toggle("tiktok",!!w.tiktok);
-  $("#lbm").innerHTML=w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}${w.start?`?start=${w.start}`:""}" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.imgs?`<div class="shots">${w.imgs.map(s=>`<img src="${s}" alt="${w.t}">`).join("")}</div>`:w.img?`<img src="${w.img}" alt="${w.t}">`:w.t;
+  $("#lbm").innerHTML=w.video?`<video src="${encodeURI(w.video)}" title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}${w.start?`?start=${w.start}`:""}" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.imgs?`<div class="shots">${w.imgs.map(s=>`<img src="${s}" alt="${w.t}">`).join("")}</div>`:w.img?`<img src="${w.img}" alt="${w.t}">`:w.t;
   const sub=c.subcategories&&c.subcategories.find(s=>s.id===w.subcategory);
   $("#lbcontext").innerHTML=`<span>${c.name}</span>${sub?`<span>${sub.label}</span>`:""}<span>WORK ${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}</span>`;
   $("#lbt").textContent=w.t;$("#lbd").textContent=w.d;
@@ -574,12 +586,13 @@ $("#lbm").addEventListener("error",e=>{if(e.target instanceof HTMLImageElement){
 const bgOf=w=>{const im=w.img||(w.imgs&&w.imgs[0]);return im?`background-image:url('${im}');${w.fit==="contain"?"background-size:contain;background-repeat:no-repeat;background-color:var(--lav);":""}`:""};
 const renderPhone=L=>{
   const slots=cat.subcategories.find(s=>s.id===ytSub).slots||0;L=[...L];while(L.length<slots)L.push({w:{t:"Video Shot",d:""}});
-  $("#ytm").innerHTML=`<div class="win"><div class="bar">★ ${cat.subcategories.find(s=>s.id===ytSub).label}<i>_ □ ×</i></div>  <div class="body ph-grid">${L.map(({w})=>{const href=w.url||(w.yt?Y+w.yt:""),frame=w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?playsinline=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:`<span>${w.t}</span>`;return `<figure class="ph-cell"><div class="phone"><div class="ph-scr">${frame}</div><span class="ph-isl"></span></div><figcaption><b>${w.t}</b>${href?`<a href="${href}" target="_blank" rel="noopener">ดูบน ${w.tiktok?"TikTok":"YouTube"} ↗</a>`:""}</figcaption></figure>`}).join("")}</div></div>`;
+  $("#ytm").innerHTML=`<div class="win"><div class="bar">★ ${cat.subcategories.find(s=>s.id===ytSub).label}<i>_ □ ×</i></div>  <div class="body ph-grid">${L.map(({w})=>{const href=w.url||(w.yt?Y+w.yt:w.video?encodeURI(w.video):""),frame=w.video?`<video src="${encodeURI(w.video)}" title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?playsinline=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:`<span>${w.t}</span>`;return `<figure class="ph-cell"><div class="phone"><div class="ph-scr">${frame}</div><span class="ph-isl"></span></div><figcaption><b>${w.t}</b>${href?`<a href="${href}" target="_blank" rel="noopener">ดูบน ${w.tiktok?"TikTok":w.video?"Video":"YouTube"} ↗</a>`:""}</figcaption></figure>`}).join("")}</div></div>`;
 };
 const renderYT=(k=0)=>{
   const L=cat.items.map((w,i)=>({w,i})).filter(x=>x.w.subcategory===ytSub);if(ytKind==="phone")return renderPhone(L);if(!L.length)return;
   k=(k+L.length)%L.length;const {w,i}=L[k],bg=bgOf(w);
-  $("#ytm").innerHTML=`<div class="win yt"><div class="yt-top" aria-hidden="true"><span class="yt-logo">▶ YouTube</span><span class="yt-search">ค้นหา</span><span class="yt-bell">🔔</span><span class="yt-av"></span></div><div class="yt-main"><div><div class="yt-player" style="${bg}">${bg?"":`<span>${w.t}</span>`}<button class="yt-pbtn" data-open="${i}" aria-label="ขยายดู ${w.t}">▶</button><div class="yt-ctrl" aria-hidden="true"><div class="yt-bar"><i></i></div><div class="yt-row"><span>❚❚</span><span>⏭</span><span>🔊</span><span>⚙ ▭ ⛶</span></div></div></div><h3 class="yt-title">${w.t}</h3><div class="yt-meta"><span class="yt-av"></span><p>${w.d}</p><button class="btn yt-btn" data-open="${i}">ขยายดู ↗</button></div></div><div class="yt-side">${L.map((x,j)=>j===k?"":`<button class="yt-item" data-k="${j}"><span class="yt-thumb" style="${bgOf(x.w)}">${bgOf(x.w)?"":x.w.t}</span><b>${x.w.t}</b><small>${x.w.d}</small></button>`).join("")}</div></div></div>`;
+  const mainMedia=w.video?`<video class="yt-local-video" src="${encodeURI(w.video)}" title="${w.t}" controls playsinline preload="metadata"></video>`:`<div class="yt-player" style="${bg}">${bg?"":`<span>${w.t}</span>`}<button class="yt-pbtn" data-open="${i}" aria-label="ขยายดู ${w.t}">▶</button><div class="yt-ctrl" aria-hidden="true"><div class="yt-bar"><i></i></div><div class="yt-row"><span>❚❚</span><span>⏭</span><span>🔊</span><span>⚙ ▭ ⛶</span></div></div></div>`;
+  $("#ytm").innerHTML=`<div class="win yt"><div class="yt-top" aria-hidden="true"><span class="yt-logo">▶ YouTube</span><span class="yt-search">ค้นหา</span><span class="yt-bell">🔔</span><span class="yt-av"></span></div><div class="yt-main"><div>${mainMedia}<h3 class="yt-title">${w.t}</h3><div class="yt-meta"><span class="yt-av"></span><p>${w.d}</p><button class="btn yt-btn" data-open="${i}">ขยายดู ↗</button></div></div><div class="yt-side">${L.map((x,j)=>j===k?"":`<button class="yt-item" data-k="${j}"><span class="yt-thumb" style="${bgOf(x.w)}">${x.w.video?`<video src="${encodeURI(x.w.video)}" muted playsinline preload="metadata"></video>`:bgOf(x.w)?"":x.w.t}</span><b>${x.w.t}</b><small>${x.w.d}</small></button>`).join("")}</div></div></div>`;
 };
 $("#ytm").onclick=e=>{const o=e.target.closest("[data-open]");if(o)return show(cat,+o.dataset.open);const s=e.target.closest("[data-k]");if(s)renderYT(+s.dataset.k)};
 const filterGraphic=filter=>{
