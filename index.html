@@ -220,7 +220,6 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .pf{position:relative}
 .stk{position:absolute;z-index:2;display:grid;place-items:center;min-width:46px;height:46px;padding:0 8px;border-radius:14px;background:var(--win);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shadow);font-size:1.4rem;transform:rotate(var(--r));animation:bob 5s ease-in-out var(--d,0s) infinite}
 .stk.tag{background:var(--pink);color:#2b1a55;font:700 .9rem "Space Mono",monospace}
-.tape{position:absolute;z-index:2;top:-12px;left:50%;width:96px;height:28px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--pink) 85%,transparent) 0 8px,color-mix(in srgb,var(--win) 70%,transparent) 8px 16px);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
 #aw{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px;background:color-mix(in srgb,var(--ink) 35%,transparent);backdrop-filter:blur(4px)}
 #aw[hidden]{display:none}
 #lb .win,#aw .win{animation:pop .3s cubic-bezier(.3,1.4,.5,1)}
@@ -266,7 +265,7 @@ html.cat-open section,html.cat-open .rail,html.cat-open .desk{visibility:hidden}
 <nav aria-label="เมนูหลัก">
   <a href="#home" class="on">⌂ Home</a><a href="#featured">★ Featured</a><a href="#about">☺ About</a><a href="#skills">◆ Skills</a><a href="#resume">▤ Resume</a><a href="#work">✦ Work</a><a href="#contact">✉ Contact</a>
 </nav>
-<div id="theme" role="group" aria-label="โหมดสี"><button data-t="light" aria-label="โหมดสว่าง">☀</button><button data-t="dark" aria-label="โหมดมืด (เทปสลับด้าน)">☾</button></div>
+<div id="theme" role="group" aria-label="โหมดสี"><button data-t="light" aria-label="โหมดสว่าง">☀</button><button data-t="dark" aria-label="โหมดมืด">☾</button></div>
 <a class="dl" href="%E0%B8%81%E0%B8%A7%E0%B8%B4%E0%B8%99%E0%B8%98%E0%B8%B4%E0%B8%94%E0%B8%B2%20%E0%B8%9B%E0%B8%B1%E0%B8%8D%E0%B8%8D%E0%B8%B2%E0%B8%8A%E0%B8%B1%E0%B8%A2%20Resume.pdf">⬇ Resume</a>
 <div class="rail"><a href="#resume" aria-label="Resume">▤</a><a href="#about" aria-label="About">☆</a><a href="#featured" aria-label="Featured Projects">▣</a><a href="#work" aria-label="เล่น: ไปดูผลงาน">▷</a><a href="#contact" aria-label="Contact">✉</a></div>
 
@@ -385,7 +384,6 @@ html.cat-open section,html.cat-open .rail,html.cat-open .desk{visibility:hidden}
     </div>
     <div class="pf">
       <img class="photo" src="Tangtang.jpg" alt="ภาพถ่ายของกวินธิดา">
-      <span class="tape"></span>
       <span class="stk" style="left:-12px;top:10%;--r:-12deg">⭐</span>
       <span class="stk" style="right:-10px;top:26%;--r:10deg;--d:-1.4s">💜</span>
       <span class="stk" style="right:6%;bottom:9%;--r:8deg;--d:-2.2s">🎧</span>
@@ -438,10 +436,11 @@ html.cat-open section,html.cat-open .rail,html.cat-open .desk{visibility:hidden}
       <a href="https://www.linkedin.com/in/kawintida-panyachai-5b380b3a1" target="_blank" rel="noopener">in LinkedIn</a>
     </div></div>
   <p style="margin-top:28px;font:2rem Yellowtail,cursive">Thank you for visiting! ♡</p>
+  <p class="mono" style="margin-top:10px;font-size:.75rem;opacity:.7">เว็บไซต์อัปเดตล่าสุด: 16 ธันวาคม 2569</p>
 </section>
 
 <div id="cat" hidden><div class="cat-sheet">
-  <div class="cat-topline"><span id="cfile">PORTFOLIO FILE · 01</span><span>SELECTED WORKS · 2026</span></div>
+  <div class="cat-topline"><span id="cfile">PORTFOLIO FILE · 01</span></div>
   <a class="btn back" href="#work">← Back to Work</a><h2 id="ct"></h2><p class="sub" id="cd"></p>
   <div id="ci"></div><div id="subfilters" class="chips" role="group" aria-label="กรองผลงาน Graphic Design" hidden></div><p class="sub" id="sub-empty" hidden></p><div id="ytm" hidden></div><div class="grid" id="cg"></div>
 </div></div>
@@ -512,15 +511,17 @@ const CATS=[
  {t:"The Penthouse | Believer",d:"คลิปจากช่อง YouTube SaSaloth's",yt:"k0ehbdxSDhs",subcategory:"video"},
  {t:"บ้านนี้มีรัก x Runningman 600EP",d:"คลิป OPV จากช่อง YouTube SaSaloth's",yt:"hUwWtJxfr70",subcategory:"video"},
  {t:"OPV เธอไม่ได้อยู่คนเดียว (On My Shoulder) | สอดสร้อยมาลา",d:"คลิป OPV จากช่อง YouTube SaSaloth's",yt:"PXcJFqmdTJE",subcategory:"video"},
- {t:"พูดออกมาได้ · OVP",d:"คลิป OVP",video:"พูดออกมาได้_ovp.mp4",tag:"Video",subcategory:"video"},
- {t:"น้ำตากามเทพ",d:"คลิปตัดต่อ",video:"น้ำตากามเทพ.mp4",tag:"Video",subcategory:"video"},
+ {t:"พูดออกมาได้",d:"คลิป OVP · พูดออกมาได้",video:"phut-ok-ma-dai-ovp.mp4",poster:"phut-ok-ma-dai-poster.jpg",tag:"Video",subcategory:"video"},
+ {t:"น้ำตากามเทพ",d:"คลิปตัดต่อ",video:"namta-kamthep.mp4",poster:"namta-kamthep-poster.jpg",tag:"Video",subcategory:"video"},
  {t:"โปรโหมดดิสของหนิ่งเอ๋อ",d:"คลิปจากช่องหนิ่งเอ๋อ · วีทูบโปรเจกต์สังกัดนอกทะเล",yt:"oghrX2_LAAk",tag:"Video Shot",subcategory:"video-shot"},
  {t:"ขอบคุณที่รอกันนะคะ",d:"คลิปสั้นจากช่องหนิ่งเอ๋อ",yt:"9V1wvRZAjWs",tag:"Video Shot",subcategory:"video-shot"},
  {t:"นอนได้แล้วนะ",d:"คลิปสั้นจากช่องหนิ่งเอ๋อ",yt:"zFOqJ41CHnM",tag:"Video Shot",subcategory:"video-shot"},
  {t:"อย่าลืมมาเล่นกันนะ",d:"คลิปสั้นจากช่องหนิ่งเอ๋อ",yt:"Rv4X11Ui6tQ",tag:"Video Shot",subcategory:"video-shot"},
- {t:"Chulatutor Test Work",d:"คลิปสั้น · Chulatutor",video:"Chulatutor_Test work.mp4",tag:"Video Shot",subcategory:"video-shot"},
+ {t:"Chulatutor Test Work",d:"คลิปสั้น · Chulatutor",video:"chulatutor-test-work.mp4",poster:"chulatutor-test-work-poster.jpg",tag:"Video Shot",subcategory:"video-shot"},
  {t:"TikTok Video · st_sloth",d:"คลิปสั้นจาก TikTok @st_sloth",tiktok:"7680066013395684628",url:"https://www.tiktok.com/@st_sloth/video/7680066013395684628",tag:"Video Shot",subcategory:"video-shot"},
- {t:"TikTok Video · st_sloth 2",d:"คลิปสั้นจาก TikTok @st_sloth",tiktok:"7684210981425220885",url:"https://www.tiktok.com/@st_sloth/video/7684210981425220885",tag:"Video Shot",subcategory:"video-shot"}]},
+ {t:"TikTok Video · st_sloth 2",d:"คลิปสั้นจาก TikTok @st_sloth",tiktok:"7684210981425220885",url:"https://www.tiktok.com/@st_sloth/video/7684210981425220885",tag:"Video Shot",subcategory:"video-shot"},
+ {t:"หัวร้อน 1",d:"คลิปวิดีโอ · Editor",video:"hothead-1.mp4",poster:"hothead-1-poster.jpg",tag:"Video Shot",subcategory:"video-shot"},
+ {t:"หัวร้อน 2",d:"คลิปวิดีโอ · Editor",video:"hothead-2.mp4",poster:"hothead-2-poster.jpg",tag:"Video Shot",subcategory:"video-shot"}]},
 {id:"web",name:"AI-Assisted Web Project",tag:"Web",desc:"AI-Assisted Web Project",feature:1,items:[
  {t:"TypeRoast",featured:1,role:"ออกแบบและพัฒนาเว็บ (AI-Assisted)",tools:["HTML","Supabase","Claude"],result:"เว็บฝึกพิมพ์ 3 ภาษา (เกาหลี จีน ญี่ปุ่น) ตั้งแต่ฝึกทีละแป้นจนถึงด่าน Hell Roast",d:"เว็บฝึกพิมพ์ธีมคาเฟ่ที่เริ่มจากฝึกทีละแป้น ไปจนถึงพิมพ์เป็นประโยค และท้าทายด่าน Hell Roast",imgs:["typeroast-korean.png","typeroast-chinese.png","typeroast-japanese.png"],url:"https://sasaloth.github.io/TypeRoast/",cta:"ลองเล่น TypeRoast ↗"},MEW]}
 ];
@@ -557,7 +558,7 @@ const card=(w,c,i)=>{
   const im=w.img||(w.imgs&&w.imgs[0]),bg=im?`url('${im}')`:w.yt?`url('https://img.youtube.com/vi/${w.yt}/hqdefault.jpg')`:"";
   const thumbClass=`thumb${w.yt||w.tiktok||w.video?" play":""}${w.fit==="contain"?" contain":""}`;
   const thumbStyle=bg?`background-image:${bg};${w.fit==="contain"?"background-size:contain;background-repeat:no-repeat;background-color:var(--lav);":""}`:"";
-  const videoPreview=w.video?`<video class="thumb-video" src="${encodeURI(w.video)}" muted playsinline preload="metadata" aria-hidden="true"></video>`:"";
+  const videoPreview=w.video?`<video class="thumb-video" src="${encodeURI(w.video)}"${posterOf(w)} muted playsinline preload="metadata" aria-hidden="true"></video>`:"";
   if(c.feature)return `<div class="win feat"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${bg?"":w.t}</div><div class="ft">${w.sub?`<p class="mono">${w.sub}</p>`:""}<h3>${w.t}</h3><p>${w.d}</p>${meta(w)}${w.url?`<a class="btn" href="${w.url}" target="_blank" rel="noopener">${w.cta||"เปิดดู ↗"}</a>`:""}</div></div></div>`;
   return `<div class="card win" role="button" tabindex="0" data-i="${i}" data-subcategory="${w.subcategory||""}"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${videoPreview}${bg?"":w.video?"":w.t}${bg?`<span class="thumb-title" aria-hidden="true">${w.t}</span>`:""}<span class="thumb-label" aria-hidden="true">${w.tag||c.tag}</span><span class="thumb-hint" aria-hidden="true">เปิดแฟ้ม ↗</span></div><h3>${w.t}</h3><p>${w.d}</p></div></div>`;
 };
@@ -566,7 +567,7 @@ const info=c=>{if(!c.info)return"";const f=c.info;return `<div class="win" style
 const show=(c,i)=>{
   const n=c.items.length;i=(i+n)%n;cur={c,i};const w=c.items[i],href=w.url||(w.yt?Y+w.yt:w.video?encodeURI(w.video):null);
   $("#lbm").classList.toggle("tiktok",!!w.tiktok);
-  $("#lbm").innerHTML=w.video?`<video src="${encodeURI(w.video)}" title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}${w.start?`?start=${w.start}`:""}" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.imgs?`<div class="shots">${w.imgs.map(s=>`<img src="${s}" alt="${w.t}">`).join("")}</div>`:w.img?`<img src="${w.img}" alt="${w.t}">`:w.t;
+  $("#lbm").innerHTML=w.video?`<video src="${encodeURI(w.video)}"${posterOf(w)} title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}${w.start?`?start=${w.start}`:""}" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.imgs?`<div class="shots">${w.imgs.map(s=>`<img src="${s}" alt="${w.t}">`).join("")}</div>`:w.img?`<img src="${w.img}" alt="${w.t}">`:w.t;
   const sub=c.subcategories&&c.subcategories.find(s=>s.id===w.subcategory);
   $("#lbcontext").innerHTML=`<span>${c.name}</span>${sub?`<span>${sub.label}</span>`:""}<span>WORK ${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}</span>`;
   $("#lbt").textContent=w.t;$("#lbd").textContent=w.d;
@@ -583,15 +584,16 @@ $("#lb").onclick=e=>{if(e.target.id==="lb")hide()};
 const chk=(r=$("#cat"))=>r.querySelectorAll('[style*="url("]:not([data-ck])').forEach(el=>{el.dataset.ck=1;const m=/url\(['"]?([^'")]+)/.exec(el.getAttribute("style"));if(!m)return;const i=new Image();i.onerror=()=>{el.style.removeProperty("background-image");if(el.classList.contains("thumb"))el.classList.add("image-missing");else if(el.dataset.t&&!el.textContent.trim())el.textContent=el.dataset.t};i.src=m[1]});
 new MutationObserver(()=>chk()).observe($("#cat"),{childList:true,subtree:true});
 $("#lbm").addEventListener("error",e=>{if(e.target instanceof HTMLImageElement){const fallback=document.createElement("div");fallback.className="image-fallback";fallback.textContent=e.target.alt||"Image unavailable";e.target.replaceWith(fallback)}},true);
-const bgOf=w=>{const im=w.img||(w.imgs&&w.imgs[0]);return im?`background-image:url('${im}');${w.fit==="contain"?"background-size:contain;background-repeat:no-repeat;background-color:var(--lav);":""}`:""};
+const bgOf=w=>{const im=w.img||(w.imgs&&w.imgs[0])||(w.yt?`https://img.youtube.com/vi/${w.yt}/hqdefault.jpg`:"");return im?`background-image:url('${im}');background-size:cover;background-position:center;${w.fit==="contain"?"background-size:contain;background-repeat:no-repeat;background-color:var(--lav);":""}`:""};
+const posterOf=w=>w.poster?` poster="${encodeURI(w.poster)}"`:"";
 const renderPhone=L=>{
   const slots=cat.subcategories.find(s=>s.id===ytSub).slots||0;L=[...L];while(L.length<slots)L.push({w:{t:"Video Shot",d:""}});
-  $("#ytm").innerHTML=`<div class="win"><div class="bar">★ ${cat.subcategories.find(s=>s.id===ytSub).label}<i>_ □ ×</i></div>  <div class="body ph-grid">${L.map(({w})=>{const href=w.url||(w.yt?Y+w.yt:w.video?encodeURI(w.video):""),frame=w.video?`<video src="${encodeURI(w.video)}" title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?playsinline=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:`<span>${w.t}</span>`;return `<figure class="ph-cell"><div class="phone"><div class="ph-scr">${frame}</div><span class="ph-isl"></span></div><figcaption><b>${w.t}</b>${href?`<a href="${href}" target="_blank" rel="noopener">ดูบน ${w.tiktok?"TikTok":w.video?"Video":"YouTube"} ↗</a>`:""}</figcaption></figure>`}).join("")}</div></div>`;
+  $("#ytm").innerHTML=`<div class="win"><div class="bar">★ ${cat.subcategories.find(s=>s.id===ytSub).label}<i>_ □ ×</i></div>  <div class="body ph-grid">${L.map(({w})=>{const href=w.url||(w.yt?Y+w.yt:w.video?encodeURI(w.video):""),frame=w.video?`<video src="${encodeURI(w.video)}"${posterOf(w)} title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?playsinline=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:`<span>${w.t}</span>`;return `<figure class="ph-cell"><div class="phone"><div class="ph-scr">${frame}</div><span class="ph-isl"></span></div><figcaption><b>${w.t}</b>${href?`<a href="${href}" target="_blank" rel="noopener">ดูบน ${w.tiktok?"TikTok":w.video?"Video":"YouTube"} ↗</a>`:""}</figcaption></figure>`}).join("")}</div></div>`;
 };
 const renderYT=(k=0)=>{
   const L=cat.items.map((w,i)=>({w,i})).filter(x=>x.w.subcategory===ytSub);if(ytKind==="phone")return renderPhone(L);if(!L.length)return;
   k=(k+L.length)%L.length;const {w,i}=L[k],bg=bgOf(w);
-  const mainMedia=w.video?`<video class="yt-local-video" src="${encodeURI(w.video)}" title="${w.t}" controls playsinline preload="metadata"></video>`:`<div class="yt-player" style="${bg}">${bg?"":`<span>${w.t}</span>`}<button class="yt-pbtn" data-open="${i}" aria-label="ขยายดู ${w.t}">▶</button><div class="yt-ctrl" aria-hidden="true"><div class="yt-bar"><i></i></div><div class="yt-row"><span>❚❚</span><span>⏭</span><span>🔊</span><span>⚙ ▭ ⛶</span></div></div></div>`;
+  const mainMedia=w.video?`<video class="yt-local-video" src="${encodeURI(w.video)}"${posterOf(w)} title="${w.t}" controls playsinline preload="metadata"></video>`:`<div class="yt-player" style="${bg}">${bg?"":`<span>${w.t}</span>`}<button class="yt-pbtn" data-open="${i}" aria-label="ขยายดู ${w.t}">▶</button><div class="yt-ctrl" aria-hidden="true"><div class="yt-bar"><i></i></div><div class="yt-row"><span>❚❚</span><span>⏭</span><span>🔊</span><span>⚙ ▭ ⛶</span></div></div></div>`;
   $("#ytm").innerHTML=`<div class="win yt"><div class="yt-top" aria-hidden="true"><span class="yt-logo">▶ YouTube</span><span class="yt-search">ค้นหา</span><span class="yt-bell">🔔</span><span class="yt-av"></span></div><div class="yt-main"><div>${mainMedia}<h3 class="yt-title">${w.t}</h3><div class="yt-meta"><span class="yt-av"></span><p>${w.d}</p><button class="btn yt-btn" data-open="${i}">ขยายดู ↗</button></div></div><div class="yt-side">${L.map((x,j)=>j===k?"":`<button class="yt-item" data-k="${j}"><span class="yt-thumb" style="${bgOf(x.w)}">${x.w.video?`<video src="${encodeURI(x.w.video)}" muted playsinline preload="metadata"></video>`:bgOf(x.w)?"":x.w.t}</span><b>${x.w.t}</b><small>${x.w.d}</small></button>`).join("")}</div></div></div>`;
 };
 $("#ytm").onclick=e=>{const o=e.target.closest("[data-open]");if(o)return show(cat,+o.dataset.open);const s=e.target.closest("[data-k]");if(s)renderYT(+s.dataset.k)};
