@@ -26,13 +26,17 @@
     'Personal / Community Project':'Personal / Community Project','Work Experience':'Work Experience','Internship Certificate · GMM Music (PDF)':'Internship Certificate · GMM Music (PDF)',
     'About Me':'About Me','Enlarged Work':'Enlarged Work','เล่น: ไปดูผลงาน':'Play: view works','ปิดผลงาน':'Close work',
     'มกราคม 2568 - ปัจจุบัน':'January 2025 - Present','เมษายน 2569 - ปัจจุบัน':'April 2026 - Present','มิถุนายน 2569 - ปัจจุบัน':'June 2026 - Present','2567 - กุมภาพันธ์ 2569':'2024 - February 2026','2564 - ปัจจุบัน':'2021 - Present','2559 - ปัจจุบัน':'2016 - Present',
-    'ประสบการณ์การทำงาน':'Work Experience','การศึกษา':'Education','ประสบการณ์ส่วนตัวและชุมชน':'Personal Projects & Community',
+    'ประสบการณ์การทำงาน':'Professional Experience','ผลงานจริง บทบาทที่รับผิดชอบ และประสบการณ์จากการทำงานและฝึกงาน':'Selected work, responsibilities, and experience from professional roles and internships.','ประสบการณ์ทำงานสร้างสรรค์':'Creative work experience','ผลงานตัดต่อวิดีโอ':'Video editing projects','ผลงานออกแบบกราฟิก':'Graphic design projects','ผลงานออกแบบและพัฒนาเว็บไซต์':'Website design and development projects','การศึกษา':'Education','ประสบการณ์ส่วนตัวและชุมชน':'Personal Projects & Community',
     'เปิดแฟ้ม ↗':'Open folder ↗','เปิดดูต้นฉบับ ↗':'Open original ↗','OPEN':'Open','เปิดดู ↗':'Open ↗',
     'ขยายดู':'Enlarge','ดูคลิปบน TikTok ↗':'Watch clip on TikTok ↗','ดูบน Video ↗':'Watch on Video ↗',
-    'No projects in this category yet':'No projects in this category yet','All Works':'All Works','Role':'Role','What I Did':'What I Did','Tools':'Tools'
+    'No projects in this category yet':'No projects in this category yet','All Works':'All Works','Role':'Role','What I Did':'What I Did','Tools':'Tools','Poster':'Poster','Poster Design':'Poster Design',
+    'Thumbnail, Poster, Artwork & Visual Content':'Thumbnail, Poster, Artwork & Visual Content','งานโปสเตอร์ด้วย AI · Kawintida':'AI-assisted poster design · Kawintida','Poster apex medical center (Test AI Work)':'Poster Apex Medical Center (Test AI Work)'
     ,'ꜰʀᴇᴇ ɢɪᴠᴇᴀᴡᴀʏ ᴘᴏʟᴀ ᴄᴏᴅᴇ #แหม่มหมิว':'ꜰʀᴇᴇ ɢɪᴠᴇᴀᴡᴀʏ ᴘᴏʟᴀ ᴄᴏᴅᴇ #MemMaewMew',
     'Graphic Design · Giveaway โพลาโค้ด พร้อมลิงก์แฮชแท็ก #แหม่มหมิว':'Graphic Design · Polaroid giveaway graphic with hashtag #MemMaewMew',
-    'ดูแฮชแท็ก #แหม่มหมิว ↗':'View hashtag #MemMaewMew ↗','Test AI Work':'Test AI Work','งานกราฟิกด้วย AI · Kawintida':'AI-assisted graphic work · Kawintida','Debut Ken':'Debut Ken','งานกราฟิก · YouTube Thumbnail':'Graphic Design · YouTube Thumbnail'
+    'ดูแฮชแท็ก #แหม่มหมิว ↗':'View hashtag #MemMaewMew ↗','Test AI Work':'Test AI Work','งานกราฟิกด้วย AI · Kawintida':'AI-assisted graphic work · Kawintida','Debut Ken':'Debut Ken','งานกราฟิก · YouTube Thumbnail':'Graphic Design · YouTube Thumbnail',
+    'Oracle Soul 1990 · Advertisement':'Oracle Soul 1990 · Advertisement','ดูคลิปบน Facebook ↗':'Watch on Facebook ↗',
+    "Valentine's Day with Xanael":'Valentine’s Day with Xanael','Poster · Fanart Design':'Poster · Fanart Design',
+    'Temptest · Netflix Poster':'Temptest · Netflix Poster','Trigger · Netflix Poster':'Trigger · Netflix Poster','For Eagle Brothers Poster':'For Eagle Brothers Poster','Poster Design · Recap Work 2025':'Poster Design · Recap Work 2025'
   }));
   const fragments = [
     ['ออกแบบและพัฒนาเว็บไซต์แฟนคลับ (AI-Assisted)','Fan Website Designer & Developer (AI-assisted)'],

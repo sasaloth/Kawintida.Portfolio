@@ -23,7 +23,13 @@ a{color:inherit}
 .hero-roles{max-width:560px;margin:8px auto 0;line-height:1.65}
 .hero-note{max-width:560px;margin:10px auto 0;font-size:.92rem;opacity:.82}
 .exp-type{display:inline-flex;margin:3px 0 5px;padding:3px 9px;border:1px solid var(--bub);border-radius:99px;background:var(--lav);font:700 .68rem "Space Mono",monospace;letter-spacing:.01em}
+.resume-kicker{display:inline-block;margin-bottom:8px;color:var(--ink2);font:700 .76rem "Space Mono",monospace;letter-spacing:.14em}
 .resume-note{max-width:780px;margin:-8px 0 20px;opacity:.78;font-size:.92rem}
+.experience-highlights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:12px 0 28px}
+.experience-highlight{min-width:0;padding:20px;border:2px solid var(--bub);border-radius:16px;background:var(--win);box-shadow:0 6px 14px var(--shadow)}
+.experience-highlight strong{display:block;color:var(--ink2);font:700 clamp(2.2rem,4vw,3rem)/1 "Space Mono",monospace}
+.experience-highlight h3{margin:12px 0 5px;font-size:.95rem;line-height:1.35}
+.experience-highlight p{font-size:.84rem;opacity:.8}
 .about-summary{max-width:720px;line-height:1.85}
 @media(max-width:600px){
 .hero-roles{font-size:.78rem!important}.hero-note{font-size:.86rem}
@@ -117,6 +123,7 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 #lbm video{display:block;width:100%;height:100%;max-height:64svh;object-fit:contain;background:#1c1630}
 #lbm:has(>video){aspect-ratio:16/9;padding:0}
 #lbm.tiktok{aspect-ratio:9/16;width:min(325px,100%);height:min(64svh,578px);margin:0 auto;padding:0}
+#lbm.facebook{aspect-ratio:9/16;width:min(360px,100%);height:min(68svh,640px);margin:0 auto;padding:0}
 #lbm img{display:block;width:100%;height:100%;object-fit:contain}
 #lbm:has(>img){aspect-ratio:auto;min-height:0;padding:12px}
 #lbm:has(>img) img{width:100%;height:auto;max-height:64svh}
@@ -263,7 +270,7 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 #prog{flex:0 1 220px;height:6px;border-radius:9px;background:var(--bub);overflow:hidden}
 #prog i{display:block;height:100%;width:0;background:var(--ink)}
 #player span:last-child{margin-left:auto}
-@media(max-width:800px){.stage,.about,.two,.feat>.body,.shots{grid-template-columns:minmax(0,1fr)}.stage{gap:14px;padding-left:5vw}.stage>div:first-child{text-align:center}.flip{width:min(460px,92vw)}.logo,.rail,.dl{display:none}nav{top:8px;left:10px;transform:none;gap:0;padding:4px;max-width:calc(100vw - 88px)}nav a{padding:6px 10px;font-size:.82rem}#theme{top:8px;right:8px}#player span:last-child{display:none}.feat .thumb{min-height:clamp(220px,55vw,360px)}.folders{margin-top:24px}.folder{min-height:112px;height:auto;padding:16px 7% 0}.folder b{font-size:clamp(.92rem,4vw,1.35rem)}.about{gap:24px}.pf{width:min(280px,78vw)}#cat{padding-top:76px}.cat-sheet{min-height:calc(100svh - 150px);padding:22px 16px}.cat-sheet::before{left:14px}.cat-topline{font-size:.64rem}}
+@media(max-width:800px){.stage,.about,.two,.feat>.body,.shots{grid-template-columns:minmax(0,1fr)}.experience-highlights{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{gap:14px;padding-left:5vw}.stage>div:first-child{text-align:center}.flip{width:min(460px,92vw)}.logo,.rail,.dl{display:none}nav{top:8px;left:10px;transform:none;gap:0;padding:4px;max-width:calc(100vw - 88px)}nav a{padding:6px 10px;font-size:.82rem}#theme{top:8px;right:8px}#player span:last-child{display:none}.feat .thumb{min-height:clamp(220px,55vw,360px)}.folders{margin-top:24px}.folder{min-height:112px;height:auto;padding:16px 7% 0}.folder b{font-size:clamp(.92rem,4vw,1.35rem)}.about{gap:24px}.pf{width:min(280px,78vw)}#cat{padding-top:76px}.cat-sheet{min-height:calc(100svh - 150px);padding:22px 16px}.cat-sheet::before{left:14px}.cat-topline{font-size:.64rem}}
 @media(max-width:560px){.pf{width:min(240px,72vw)}.photo{max-height:300px}}
 @media(max-width:800px) and (orientation:portrait){.stage{padding-top:100px;padding-bottom:56px}.name{font-size:clamp(3rem,14vw,5rem)}.cta{margin-top:20px}}
 @media(max-width:950px) and (max-height:500px) and (orientation:landscape){section{min-height:auto;padding:76px 5vw 64px}#home .stage{min-height:100vh;min-height:100svh;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:70px 5vw 48px}.stage>div:first-child{text-align:center}.name{font-size:clamp(2.4rem,7vw,4rem)}.flip{width:min(38vw,300px)}.cta{margin-top:12px}.btn{padding:9px 18px}nav{top:6px}#theme{top:6px}#player{height:42px;gap:8px;padding:0 14px;font-size:.7rem}#prog{flex:1 1 80px}.feat>.body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feat .thumb{min-height:220px}}
@@ -289,12 +296,12 @@ html{scroll-behavior:auto}
 <a class="skip-link" href="#featured">ข้ามไปยังผลงาน</a>
 <a class="logo" href="#home">KAWINTIDA<br>PORTFOLIO</a>
 <nav aria-label="เมนูหลัก">
-  <a href="#home" class="on">⌂ Home</a><a href="#featured">★ Featured</a><a href="#about">☺ About</a><a href="#skills">◆ Skills</a><a href="#resume">▤ Resume</a><a href="#work">✦ Work</a><a href="#contact">✉ Contact</a>
+  <a href="#home" class="on">⌂ Home</a><a href="#featured">★ Featured</a><a href="#about">☺ About</a><a href="#skills">◆ Skills</a><a href="#resume">★ Experience</a><a href="#work">✦ Work</a><a href="#contact">✉ Contact</a>
 </nav>
 <div id="language" role="group" aria-label="Language"><button type="button" data-lang="th" aria-pressed="true">TH</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 <div id="theme" role="group" aria-label="โหมดสี"><button data-t="light" aria-label="โหมดสว่าง">☀</button><button data-t="dark" aria-label="โหมดมืด">☾</button></div>
 <a class="dl" href="Kawintida%20_%20Resume(Update).pdf">⬇ Resume</a>
-<div class="rail"><a href="#resume" aria-label="Resume">▤</a><a href="#about" aria-label="About">☆</a><a href="#featured" aria-label="Featured Projects">▣</a><a href="#work" aria-label="เล่น: ไปดูผลงาน">▷</a><a href="#contact" aria-label="Contact">✉</a></div>
+<div class="rail"><a href="#resume" aria-label="Professional Experience">▤</a><a href="#about" aria-label="About">☆</a><a href="#featured" aria-label="Featured Projects">▣</a><a href="#work" aria-label="เล่น: ไปดูผลงาน">▷</a><a href="#contact" aria-label="Contact">✉</a></div>
 
 <section id="home">
   <div class="stage">
@@ -302,7 +309,7 @@ html{scroll-behavior:auto}
       <button class="di" type="button" data-about style="--i:0"><b>📁</b><span>About</span></button>
       <a class="di" href="#work" style="--i:1"><b>🖼️</b><span>Works</span></a>
       <a class="di" href="#skills" style="--i:2"><b>🧰</b><span>Skills</span></a>
-      <a class="di" href="#resume" style="--i:3"><b>📄</b><span>Resume</span></a>
+      <a class="di" href="#resume" style="--i:3"><b>📄</b><span>Experience</span></a>
       <a class="di" href="#contact" style="--i:4"><b>✉️</b><span>Contact</span></a>
     </div>
     <div>
@@ -425,8 +432,30 @@ html{scroll-behavior:auto}
 </section>
 
 <section id="resume">
-  <h2>Resume</h2><p class="sub">My journey &amp; experience ♡</p>
-  <p class="resume-note">สรุปประสบการณ์ทำงาน การฝึกงาน โปรเจกต์ส่วนตัว และทักษะที่เกี่ยวข้องกับงานสร้างสรรค์ดิจิทัล</p>
+  <p class="resume-kicker">CREATIVE EXPERIENCE &amp; ACHIEVEMENTS</p>
+  <h2>Professional Experience</h2><p class="sub">ผลงานจริง บทบาทที่รับผิดชอบ และประสบการณ์จากการทำงานและฝึกงาน</p>
+  <div class="experience-highlights">
+    <article class="experience-highlight">
+      <strong>5+</strong>
+      <h3>Years of Experience</h3>
+      <p>ประสบการณ์ทำงานสร้างสรรค์</p>
+    </article>
+    <article class="experience-highlight">
+      <strong>60+</strong>
+      <h3>Video Editing</h3>
+      <p>ผลงานตัดต่อวิดีโอ</p>
+    </article>
+    <article class="experience-highlight">
+      <strong>40+</strong>
+      <h3>Graphic Design</h3>
+      <p>ผลงานออกแบบกราฟิก</p>
+    </article>
+    <article class="experience-highlight">
+      <strong>5+</strong>
+      <h3>Website Projects</h3>
+      <p>ผลงานออกแบบและพัฒนาเว็บไซต์</p>
+    </article>
+  </div>
   <p style="margin-bottom:22px"><a class="btn pri" href="Kawintida%20_%20Resume(Update).pdf" target="_blank" rel="noopener">⬇ View / Download Resume (PDF)</a></p>
   <div class="two">
     <div class="win"><div class="bar">★ Work Experience<i>_ □ ×</i></div>
@@ -516,7 +545,8 @@ const CATS=[
  {t:"YouTube Shorts · Video Shot 1",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"gaHJk2vxInw",tag:"Video Shot",subcategory:"video-shots"},
  {t:"YouTube Shorts · Video Shot 2",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"RTx8JTNOXKo",tag:"Video Shot",subcategory:"video-shots"},
  {t:"YouTube Shorts · Video Shot 3",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"hintc0WlulY",tag:"Video Shot",subcategory:"video-shots"},
- {t:"YouTube Shorts · Video Shot 4",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"or6Z1jXf4Fc",tag:"Video Shot",subcategory:"video-shots"}]},
+ {t:"YouTube Shorts · Video Shot 4",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"or6Z1jXf4Fc",tag:"Video Shot",subcategory:"video-shots"},
+ {t:"TikTok · Intern Video Shot",d:"คลิป TikTok ที่เพิ่มในหมวด Video Shots",tiktok:"7603679032227433748",url:"https://www.tiktok.com/@interngrammybig/video/7603679032227433748?lang=th-TH",cta:"ดูคลิปบน TikTok ↗",tag:"Video Shot",subcategory:"video-shots"}]},
 {id:"graphic",name:"Graphic Design",tag:"Graphic",desc:"Thumbnail, Poster, Artwork & Visual Content",subcategories:[{id:"thumbnail",label:"YouTube Thumbnail",mock:1},{id:"poster",label:"Poster"},{id:"fan-art",label:"Fan Art / Birthday Artwork"},{id:"logo-package",label:"Logo / package"}],info:{role:"Graphic Designer / Visual Content Creator",did:["YouTube Thumbnail","Poster Design","Fan Art / Birthday Artwork","Social Media Visuals","Content Design"],tools:["Photoshop","Illustrator","Procreate","Canva"]},items:[
  {t:"Free talk 2",d:"ทำThumbnailยูทูปช่องKurumi Maki Ch.",tag:"Thumbnail",subcategory:"thumbnail",img:"Ep2.png"},
  {t:"Free talk 1",d:"ทำThumbnailยูทูปช่องKurumi Maki Ch.",tag:"Thumbnail",subcategory:"thumbnail",img:"Ep1.png"},
@@ -551,7 +581,7 @@ const CATS=[
  {t:"OPV เธอไม่ได้อยู่คนเดียว (On My Shoulder) | สอดสร้อยมาลา",d:"คลิป OPV จากช่อง YouTube SaSaloth's",yt:"PXcJFqmdTJE",subcategory:"video"},
  {t:"พูดออกมาได้",d:"ทำคลิปจากซีนเด็ดในละครเลือดข้นคนจาง เข้ากับเพลงบรรเลงสุดฮิตในฉากภาพยนตร์เรื่อง The Notebook (2004)",video:"พูดออกมาได้_ovp.mp4",poster:"phut-ok-ma-dai-poster.jpg",url:"https://www.tiktok.com/@st_sloth/video/7673043759046724885",cta:"ดูคลิปบน TikTok ↗",tag:"Video",subcategory:"video"},
  {t:"น้ำตากามเทพ",d:"ทำคลิปจาก1ในซีนเด็ดจากละครน้ำตากามเทพ เข้ากับเพลงบรรเลงสุดฮิตในฉากภาพยนตร์เรื่อง The Notebook (2004)",video:"น้ำตากามเทพ.mp4",poster:"namta-kamthep-poster.jpg",url:"https://www.tiktok.com/@st_sloth/video/7673373893016505620",cta:"ดูคลิปบน TikTok ↗",tag:"Video",subcategory:"video"},
- {t:"Oracle Soul 1990 · Advertisement",d:"คลิปโฆษณาไพ่ออราเคิลโซล 1990 จากเพจ Sasaloth working ตัดต่อโดยใช้ AI Claude ช่วย",video:"cf 1990.mp4",url:"https://www.facebook.com/reel/1465015812250880",cta:"ดูคลิปบน Facebook ↗",tag:"Video Shot",subcategory:"video-shot"},
+ {t:"Oracle Soul 1990 · Advertisement",d:"คลิปโฆษณาไพ่ออราเคิลโซล 1990 จากเพจ Sasaloth working ตัดต่อโดยใช้ AI Claude ช่วย",facebook:true,url:"https://www.facebook.com/reel/1465015812250880",cta:"ดูคลิปบน Facebook ↗",tag:"Video Shot",subcategory:"video-shot"},
  {t:"โปรโหมดดิสของหนิ่งเอ๋อ",d:"คลิปจากช่องหนิ่งเอ๋อ · วีทูบโปรเจกต์สังกัดนอกทะเล",yt:"oghrX2_LAAk",tag:"Video Shot",subcategory:"video-shot"},
  {t:"ขอบคุณที่รอกันนะคะ",d:"คลิปสั้นจากช่องหนิ่งเอ๋อ",yt:"9V1wvRZAjWs",tag:"Video Shot",subcategory:"video-shot"},
  {t:"นอนได้แล้วนะ",d:"คลิปสั้นจากช่องหนิ่งเอ๋อ",yt:"zFOqJ41CHnM",tag:"Video Shot",subcategory:"video-shot"},
@@ -609,7 +639,8 @@ const show=(c,i)=>{
   if(!cur)lastWorkTrigger=document.activeElement;
   const n=c.items.length;i=(i+n)%n;cur={c,i};const w=c.items[i],href=w.url||(w.yt?Y+w.yt:w.video?encodeURI(w.video):null);
   $("#lbm").classList.toggle("tiktok",!!w.tiktok);
-  $("#lbm").innerHTML=w.video?`<video src="${encodeURI(w.video)}"${posterOf(w)} title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}${w.start?`?start=${w.start}`:""}" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.imgs?`<div class="shots">${w.imgs.map(s=>`<img loading="lazy" decoding="async" src="${s}" alt="${w.t}">`).join("")}</div>`:w.img?`<img loading="lazy" decoding="async" src="${w.img}" alt="${w.t}">`:w.t;
+  $("#lbm").classList.toggle("facebook",isFacebookVideo(w));
+  $("#lbm").innerHTML=isFacebookVideo(w)?`<iframe src="${facebookEmbedOf(w)}" title="${w.t}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="eager"></iframe>`:w.video?`<video src="${encodeURI(w.video)}"${posterOf(w)} title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}${w.start?`?start=${w.start}`:""}" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.imgs?`<div class="shots">${w.imgs.map(s=>`<img loading="lazy" decoding="async" src="${s}" alt="${w.t}">`).join("")}</div>`:w.img?`<img loading="lazy" decoding="async" src="${w.img}" alt="${w.t}">`:w.t;
   const sub=c.subcategories&&c.subcategories.find(s=>s.id===w.subcategory);
   $("#lbcontext").innerHTML=`<span>${c.name}</span>${sub?`<span>${sub.label}</span>`:""}<span>WORK ${String(i+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}</span>`;
   $("#lbt").textContent=w.t;$("#lbd").textContent=w.d;
@@ -628,9 +659,11 @@ new MutationObserver(()=>chk()).observe($("#cat"),{childList:true,subtree:true})
 $("#lbm").addEventListener("error",e=>{if(e.target instanceof HTMLImageElement){const fallback=document.createElement("div");fallback.className="image-fallback";fallback.textContent=e.target.alt||"Image unavailable";e.target.replaceWith(fallback)}},true);
 const bgOf=w=>{const im=w.img||(w.imgs&&w.imgs[0])||(w.yt?`https://img.youtube.com/vi/${w.yt}/hqdefault.jpg`:"");return im?`background-image:url('${im}');background-size:cover;background-position:center;${w.fit==="contain"?"background-size:contain;background-repeat:no-repeat;background-color:var(--lav);":""}`:""};
 const posterOf=w=>w.poster?` poster="${encodeURI(w.poster)}"`:"";
+const isFacebookVideo=w=>!!w.facebook||!!(w.url&&/facebook\.com\/(?:reel|watch|.*\/videos)/i.test(w.url));
+const facebookEmbedOf=w=>`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(w.url)}&show_text=false&width=360&height=640`;
 const renderPhone=L=>{
   const slots=cat.subcategories.find(s=>s.id===ytSub).slots||0;L=[...L];while(L.length<slots)L.push({w:{t:"Video Shot",d:""}});
-  $("#ytm").innerHTML=`<div class="win"><div class="bar">★ ${cat.subcategories.find(s=>s.id===ytSub).label}<i>_ □ ×</i></div>  <div class="body ph-grid">${L.map(({w})=>{const href=w.url||(w.yt?Y+w.yt:w.video?encodeURI(w.video):""),frame=w.video?`<video src="${encodeURI(w.video)}"${posterOf(w)} title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?playsinline=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:`<span>${w.t}</span>`;return `<figure class="ph-cell"><div class="phone"><div class="ph-scr">${frame}</div><span class="ph-isl"></span></div><figcaption><b>${w.t}</b>${href?`<a href="${href}" target="_blank" rel="noopener">${w.cta||`ดูบน ${w.tiktok?"TikTok":w.video?"Video":"YouTube"} ↗`}</a>`:""}</figcaption></figure>`}).join("")}</div></div>`;
+  $("#ytm").innerHTML=`<div class="win"><div class="bar">★ ${cat.subcategories.find(s=>s.id===ytSub).label}<i>_ □ ×</i></div>  <div class="body ph-grid">${L.map(({w})=>{const href=w.url||(w.yt?Y+w.yt:w.video?encodeURI(w.video):""),frame=isFacebookVideo(w)?`<iframe src="${facebookEmbedOf(w)}" title="${w.t}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="eager"></iframe>`:w.video?`<video src="${encodeURI(w.video)}"${posterOf(w)} title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?playsinline=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:`<span>${w.t}</span>`;return `<figure class="ph-cell"><div class="phone"><div class="ph-scr">${frame}</div><span class="ph-isl"></span></div><figcaption><b>${w.t}</b>${href?`<a href="${href}" target="_blank" rel="noopener">${w.cta||`ดูบน ${w.tiktok?"TikTok":w.video?"Video":"YouTube"} ↗`}</a>`:""}</figcaption></figure>`}).join("")}</div></div>`;
 };
 const renderYT=(k=0)=>{
   const L=cat.items.map((w,i)=>({w,i})).filter(x=>x.w.subcategory===ytSub);if(ytKind==="phone")return renderPhone(L);if(!L.length)return;
@@ -752,7 +785,7 @@ $("#folders").innerHTML=CATS.map(c=>`<a class="folder" href="#cat-${c.id}"><span
 const sync=()=>document.documentElement.classList.toggle("cat-open",location.hash.startsWith("#cat-"));
 addEventListener("hashchange",sync);sync();
 
-const lazyPhones=()=>document.querySelectorAll("#ytm .ph-scr iframe:not([data-lz])").forEach(frame=>{
+const lazyPhones=()=>document.querySelectorAll('#ytm .ph-scr iframe[src*="youtube"]:not([data-lz])').forEach(frame=>{
   frame.dataset.lz=1;
   const src=frame.getAttribute("src");
   if(!src)return;
