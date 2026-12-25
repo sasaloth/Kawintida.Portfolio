@@ -94,6 +94,8 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .card .body{padding:0}
 .thumb{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--pink),var(--bub));background-size:cover;background-position:center;display:grid;place-items:center;font:2rem Yellowtail,cursive;text-align:center;padding:10px}
 .thumb.contain{background-size:contain;background-repeat:no-repeat;background-color:var(--lav)}
+.thumb-file{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.thumb.contain .thumb-file{object-fit:contain}
 .thumb-label,.thumb-hint{position:absolute;z-index:1;bottom:10px;padding:4px 9px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:99px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);font:700 .68rem "Space Mono",monospace;line-height:1.3}
 .thumb-label{left:10px}
 .thumb-hint{right:10px;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
@@ -101,7 +103,7 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .thumb-title{display:none}
 .thumb-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1c1630}
 .thumb.image-missing{background-image:linear-gradient(135deg,var(--pink),var(--bub))!important;background-size:cover!important}
-.thumb.image-missing .thumb-title{position:absolute;inset:0;display:grid;place-items:center;padding:24px 12px 34px;font:700 clamp(1rem,1.8vw,1.35rem)/1.4 "Space Mono",monospace;color:var(--ink)}
+.thumb.image-missing .thumb-title{position:absolute;inset:0;z-index:2;display:grid;place-items:center;padding:24px 12px 34px;font:700 clamp(1rem,1.8vw,1.35rem)/1.4 "Space Mono",monospace;color:var(--ink)}
 .image-fallback{min-height:180px;display:grid;place-items:center;padding:24px;border:1px dashed var(--ink2);border-radius:8px;background:linear-gradient(135deg,var(--pink),var(--bub));color:var(--ink);font:700 1rem "Space Mono",monospace;text-align:center}
 .card h3{font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.45;padding:10px 14px 2px}
 .card p{font-size:.9rem;line-height:1.65;opacity:.8;padding:0 14px 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -174,7 +176,7 @@ h2{font:700 clamp(1.75rem,4vw,3rem)/1.16 "Space Mono",monospace}
 .yt-av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bub)}
 .yt-main{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;padding:18px;background:var(--lav)}
 .yt-player{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#1c1630 center/cover no-repeat;display:grid;place-items:center;font:clamp(1.4rem,3vw,2.2rem) Yellowtail,cursive;color:#fff;text-align:center;padding:12px}
-.yt-local-video{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:contain;background:#1c1630}
+.yt-local-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#1c1630}
 .yt-pbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border:0;border-radius:16px;background:rgba(20,15,35,.65);color:#fff;font-size:28px;cursor:pointer}
 .yt-pbtn:hover{background:rgba(20,15,35,.85)}
 .yt-ctrl{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 10px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:.85rem}
@@ -510,14 +512,22 @@ const CATS=[
  {t:"ตาๆต้องซื้อแว่นแล้วบ่เน้อออ #ศิริพรอำไพพงษ์",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"5G6fDHzMoYA",tag:"Video Shot",subcategory:"video-shots"},
  {t:"#วาเลนไทน์ เพลงแรกที่นึกถึง กุหลาบแดง",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"yu3ZOPs-_5k",tag:"Video Shot",subcategory:"video-shots"},
  {t:"10ล้านวิว!! #คองเพิ่ง",result:"ยอดชมครบ 10 ล้านวิว",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"JQCQsLx6un8",tag:"Video Shot",subcategory:"video-shots"},
- {t:"คําว่าฮักมันเฮี่ยถิ่มไส - #มนต์แคนแก่นคูน",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"3bqhz-SHofc",tag:"Video Shot",subcategory:"video-shots"}]},
-{id:"graphic",name:"Graphic Design",tag:"Graphic",desc:"Thumbnail, Artwork & Visual Content",subcategories:[{id:"thumbnail",label:"YouTube Thumbnail",mock:1},{id:"fan-art",label:"Fan Art / Birthday Artwork"},{id:"logo-package",label:"Logo / package"}],info:{role:"Graphic Designer / Visual Content Creator",did:["YouTube Thumbnail","Fan Art / Birthday Artwork","Social Media Visuals","Content Design"],tools:["Photoshop","Illustrator","Procreate","Canva"]},items:[
+ {t:"คําว่าฮักมันเฮี่ยถิ่มไส - #มนต์แคนแก่นคูน",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"3bqhz-SHofc",tag:"Video Shot",subcategory:"video-shots"},
+ {t:"YouTube Shorts · Video Shot 1",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"gaHJk2vxInw",tag:"Video Shot",subcategory:"video-shots"},
+ {t:"YouTube Shorts · Video Shot 2",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"RTx8JTNOXKo",tag:"Video Shot",subcategory:"video-shots"},
+ {t:"YouTube Shorts · Video Shot 3",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"hintc0WlulY",tag:"Video Shot",subcategory:"video-shots"},
+ {t:"YouTube Shorts · Video Shot 4",d:"Video Shot ระหว่างฝึกงาน · Grammy Big",yt:"or6Z1jXf4Fc",tag:"Video Shot",subcategory:"video-shots"}]},
+{id:"graphic",name:"Graphic Design",tag:"Graphic",desc:"Thumbnail, Poster, Artwork & Visual Content",subcategories:[{id:"thumbnail",label:"YouTube Thumbnail",mock:1},{id:"poster",label:"Poster"},{id:"fan-art",label:"Fan Art / Birthday Artwork"},{id:"logo-package",label:"Logo / package"}],info:{role:"Graphic Designer / Visual Content Creator",did:["YouTube Thumbnail","Poster Design","Fan Art / Birthday Artwork","Social Media Visuals","Content Design"],tools:["Photoshop","Illustrator","Procreate","Canva"]},items:[
  {t:"Free talk 2",d:"ทำThumbnailยูทูปช่องKurumi Maki Ch.",tag:"Thumbnail",subcategory:"thumbnail",img:"Ep2.png"},
  {t:"Free talk 1",d:"ทำThumbnailยูทูปช่องKurumi Maki Ch.",tag:"Thumbnail",subcategory:"thumbnail",img:"Ep1.png"},
  {t:"งานกราฟิกเกม Valorant และสงครามส่งด่วน",d:"Thumbnail / YouTube Content · ช่อง Mr Zane",tag:"Thumbnail",subcategory:"thumbnail",img:"valo2.png",url:"https://www.youtube.com/live/WLczOHtClmM"},
  {t:"Gartic Phone Thumbnail",d:"สำหรับช่อง Moonlight Ch.",tag:"Thumbnail",subcategory:"thumbnail",img:"gartic%20phone.png"},
- {t:"Debut Ken",d:"YouTube Thumbnail · งานกราฟิก",tag:"Thumbnail",subcategory:"thumbnail",img:"Debut Ken.png",fit:"contain"},
- {t:"Test AI Work",d:"งานกราฟิกด้วย AI · Kawintida",tag:"Thumbnail",subcategory:"thumbnail",img:"test Ai by Kawintida (The Final).png",fit:"contain"},
+ {t:"Debut Ken",d:"YouTube Thumbnail ช่อง KENKE THE WOLF Ch. ",tag:"Thumbnail",subcategory:"thumbnail",img:"Debut Ken.png",fit:"contain"},
+ {t:"Poster apex medical center (Test AI Work)",d:"งานโปสเตอร์ด้วย AI · Kawintida",tag:"Poster",subcategory:"poster",img:"test Ai by Kawintida (The Final).png",fit:"contain"},
+ {t:"Valentine's Day with Xanael",d:"Poster · Fanart Design",tag:"Poster",subcategory:"poster",img:"valentines Day.png",fit:"contain"},
+ {t:"Temptest · Netflix Poster",d:"Poster Design · Recap Work 2025",tag:"Poster",subcategory:"poster",img:"แม่แฮฮุก.png",fit:"contain"},
+ {t:"Trigger · Netflix Poster",d:"Poster Design · Recap Work 2025",tag:"Poster",subcategory:"poster",img:"won1.png",fit:"contain"},
+ {t:"For Eagle Brothers Poster",d:"Poster Design · Recap Work 2025",tag:"Poster",subcategory:"poster",img:"p ah.png",fit:"contain"},
  {t:"ปิดเทอม Goodbye สมุดหนังสือ",d:"ทำThumbnailยูทูปช่อง Mikhail_Ceris",tag:"Thumbnail",subcategory:"thumbnail",img:"work-images/thumbnail-mikhail-summer.jpg"},
  {t:"วันคริสต์มาสนี้ทำไรกัน?",d:"ทำThumbnailยูทูปช่อง Mikhail_Ceris",tag:"Thumbnail",subcategory:"thumbnail",img:"work-images/thumbnail-mikhail-christmas.jpg"},
  {t:"วิญญาณในหมอกแห่งบ้านแบล็กฟอเรสต์",d:"YouTube Thumbnail · สถานีเสียงหลังตีสาม",tag:"Thumbnail",subcategory:"thumbnail",img:"thumbnail-haunted-forest.png",fit:"contain"},
@@ -531,7 +541,7 @@ const CATS=[
  {t:"Happy Jin Kyung Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art",img:"jin%20kyung.jpg",fit:"contain"},
  {t:"Happy Sung Min Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art",img:"sungmin_page-0001.jpg",fit:"contain",url:"https://www.instagram.com/p/DR184SVE_lr/"},
  {t:"Happy Shin Dong Day",d:"Artwork ในโอกาสวันเกิดศิลปิน",tag:"Artwork",subcategory:"fan-art",img:"hbd%20shin%20dong.png",fit:"contain"},
- {t:"ꜰʀᴇᴇ ɢɪᴠᴇᴀᴡᴀʏ ᴘᴏʟᴀ ᴄᴏᴅᴇ #แหม่มหมิว",d:"Graphic Design · Giveaway โพลาโค้ด พร้อมลิงก์แฮชแท็ก #แหม่มหมิว",tag:"Artwork",subcategory:"fan-art",img:"ꜰʀᴇᴇ ɢɪᴠᴇᴀᴡᴀʏ ᴘᴏʟᴀ ᴄᴏᴅᴇ #แหม่มหมิว.jfif",fit:"contain",url:"https://x.com/hashtag/%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%AB%E0%B8%A1%E0%B8%B4%E0%B8%A7?src=hashtag_click",cta:"ดูแฮชแท็ก #แหม่มหมิว ↗"},
+ {t:"ꜰʀᴇᴇ ɢɪᴠᴇᴀᴡᴀʏ ᴘᴏʟᴀ ᴄᴏᴅᴇ #แหม่มหมิว",d:"Giveaway โพลาโค้ด เนื่องในโอกาสละครสอดสร้อยมาลา เสนอตอนจบ",tag:"Artwork",subcategory:"fan-art",img:"ꜰʀᴇᴇ ɢɪᴠᴇᴀᴡᴀʏ ᴘᴏʟᴀ ᴄᴏᴅᴇ #แหม่มหมิว.jfif",fit:"contain",url:"https://x.com/hashtag/%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%AB%E0%B8%A1%E0%B8%B4%E0%B8%A7?src=hashtag_click",cta:"ดูแฮชแท็ก #แหม่มหมิว ↗"},
  {t:"Happy #mamkathaleeya Day",d:"Artwork วันเกิดศิลปิน · @saslothartwork",tag:"Artwork",subcategory:"fan-art",img:"happy-mamkathaleeya.jpg",fit:"contain",url:"https://www.instagram.com/p/DfjhkaVTuHk/"},
  {t:"Q&A ใครเอ๋อกันไม่มีเหรอก · Logo",d:"โลโก้คลิปจากช่องหนิ่งเอ๋อ · วีทูบโปรเจกต์สังกัดนอกทะเล",tag:"Logo",subcategory:"logo-package",img:"Q&Aใครเอ่อกันไม่มีเหรอก_logo.png",fit:"contain"}]},
 {id:"editor",name:"Editor",tag:"Video",desc:"Video Editing, Short-form Content & Visual Storytelling",subcategories:[{id:"video",label:"Video",mock:1},{id:"video-shot",label:"Video Shot",mock:"phone"}],info:{role:"Video Editor / Content Creator",did:["Shorts Editing","Video Storytelling","Fan-made Content","Social Media Video"],tools:["Premiere Pro","CapCut","Aegisub"]},items:[
@@ -540,7 +550,8 @@ const CATS=[
  {t:"บ้านนี้มีรัก x Runningman 600EP",d:"คลิป OPV จากช่อง YouTube SaSaloth's",yt:"hUwWtJxfr70",subcategory:"video"},
  {t:"OPV เธอไม่ได้อยู่คนเดียว (On My Shoulder) | สอดสร้อยมาลา",d:"คลิป OPV จากช่อง YouTube SaSaloth's",yt:"PXcJFqmdTJE",subcategory:"video"},
  {t:"พูดออกมาได้",d:"ทำคลิปจากซีนเด็ดในละครเลือดข้นคนจาง เข้ากับเพลงบรรเลงสุดฮิตในฉากภาพยนตร์เรื่อง The Notebook (2004)",video:"พูดออกมาได้_ovp.mp4",poster:"phut-ok-ma-dai-poster.jpg",url:"https://www.tiktok.com/@st_sloth/video/7673043759046724885",cta:"ดูคลิปบน TikTok ↗",tag:"Video",subcategory:"video"},
- {t:"น้ำตากามเทพ",d:"ทำคลิปจาก1ในซีนเด็ดจากละครน้ำตากามเทพ เข้ากับเพลงบรรเลงสุดฮิตในฉากภาพยนตร์เรื่อง The Notebook (2004)",video:"น้ำตากามเทพ.mp4",poster:"namta-kamthep-poster.jpg",tag:"Video",subcategory:"video"},
+ {t:"น้ำตากามเทพ",d:"ทำคลิปจาก1ในซีนเด็ดจากละครน้ำตากามเทพ เข้ากับเพลงบรรเลงสุดฮิตในฉากภาพยนตร์เรื่อง The Notebook (2004)",video:"น้ำตากามเทพ.mp4",poster:"namta-kamthep-poster.jpg",url:"https://www.tiktok.com/@st_sloth/video/7673373893016505620",cta:"ดูคลิปบน TikTok ↗",tag:"Video",subcategory:"video"},
+ {t:"Oracle Soul 1990 · Advertisement",d:"คลิปโฆษณาไพ่ออราเคิลโซล 1990 จากเพจ Sasaloth working ตัดต่อโดยใช้ AI Claude ช่วย",video:"cf 1990.mp4",url:"https://www.facebook.com/reel/1465015812250880",cta:"ดูคลิปบน Facebook ↗",tag:"Video Shot",subcategory:"video-shot"},
  {t:"โปรโหมดดิสของหนิ่งเอ๋อ",d:"คลิปจากช่องหนิ่งเอ๋อ · วีทูบโปรเจกต์สังกัดนอกทะเล",yt:"oghrX2_LAAk",tag:"Video Shot",subcategory:"video-shot"},
  {t:"ขอบคุณที่รอกันนะคะ",d:"คลิปสั้นจากช่องหนิ่งเอ๋อ",yt:"9V1wvRZAjWs",tag:"Video Shot",subcategory:"video-shot"},
  {t:"นอนได้แล้วนะ",d:"คลิปสั้นจากช่องหนิ่งเอ๋อ",yt:"zFOqJ41CHnM",tag:"Video Shot",subcategory:"video-shot"},
@@ -585,10 +596,11 @@ const meta=w=>`${w.role?`<p><b>บทบาทที่รับผิดชอ�
 const card=(w,c,i)=>{
   const im=w.img||(w.imgs&&w.imgs[0]),bg=im?`url('${im}')`:w.yt?`url('https://img.youtube.com/vi/${w.yt}/hqdefault.jpg')`:"";
   const thumbClass=`thumb${w.yt||w.tiktok||w.video?" play":""}${w.fit==="contain"?" contain":""}`;
-  const thumbStyle=bg?`background-image:${bg};${w.fit==="contain"?"background-size:contain;background-repeat:no-repeat;background-color:var(--lav);":""}`:"";
+  const thumbStyle=bg&&!im?`background-image:${bg};`:"";
+  const thumbFile=im?`<img class="thumb-file" src="${encodeURI(im)}" alt="${w.t}" loading="lazy" decoding="async">`:"";
   const videoPreview=w.video?`<video class="thumb-video" src="${encodeURI(w.video)}"${posterOf(w)} muted playsinline preload="metadata" aria-hidden="true"></video>`:"";
-  if(c.feature)return `<div class="win feat"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${bg?"":w.t}</div><div class="ft">${w.sub?`<p class="mono">${w.sub}</p>`:""}<h3>${w.t}</h3><p>${w.d}</p>${meta(w)}${w.url?`<a class="btn" href="${w.url}" target="_blank" rel="noopener">${w.cta||"เปิดดู ↗"}</a>`:""}</div></div></div>`;
-  return `<div class="card win" role="button" tabindex="0" data-i="${i}" data-subcategory="${w.subcategory||""}"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${videoPreview}${bg?"":w.video?"":w.t}${bg?`<span class="thumb-title" aria-hidden="true">${w.t}</span>`:""}<span class="thumb-label" aria-hidden="true">${w.tag||c.tag}</span><span class="thumb-hint" aria-hidden="true">เปิดแฟ้ม ↗</span></div><h3>${w.t}</h3><p>${w.d}</p></div></div>`;
+  if(c.feature)return `<div class="win feat"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${thumbFile}${bg?"":w.t}</div><div class="ft">${w.sub?`<p class="mono">${w.sub}</p>`:""}<h3>${w.t}</h3><p>${w.d}</p>${meta(w)}${w.url?`<a class="btn" href="${w.url}" target="_blank" rel="noopener">${w.cta||"เปิดดู ↗"}</a>`:""}</div></div></div>`;
+  return `<div class="card win" role="button" tabindex="0" data-i="${i}" data-subcategory="${w.subcategory||""}"><div class="bar">★ ${w.tag||c.tag}<i>_ □ ×</i></div><div class="body"><div class="${thumbClass}" data-t="${w.t}" style="${thumbStyle}">${thumbFile}${videoPreview}${bg?"":w.video?"":w.t}${bg?`<span class="thumb-title" aria-hidden="true">${w.t}</span>`:""}<span class="thumb-label" aria-hidden="true">${w.tag||c.tag}</span><span class="thumb-hint" aria-hidden="true">เปิดแฟ้ม ↗</span></div><h3>${w.t}</h3><p>${w.d}</p></div></div>`;
 };
 const chips=l=>`<div class="chips">${l.map(s=>`<span class="chip" style="cursor:default">${s}</span>`).join("")}</div>`;
 const info=c=>{if(!c.info)return"";const f=c.info;return `<div class="win" style="margin-bottom:22px"><div class="bar">★ ${c.name}<i>_ □ ×</i></div><div class="body">${f.blurb?`<p>${f.blurb}</p>`:""}${f.role?`<p><b>Role</b> · ${f.role}</p>`:""}${f.did?`<p style="margin-top:10px"><b>What I Did</b></p>${chips(f.did)}`:""}${f.tools?`<p style="margin-top:10px"><b>Tools</b></p>${chips(f.tools)}`:""}</div></div>`};
@@ -618,7 +630,7 @@ const bgOf=w=>{const im=w.img||(w.imgs&&w.imgs[0])||(w.yt?`https://img.youtube.c
 const posterOf=w=>w.poster?` poster="${encodeURI(w.poster)}"`:"";
 const renderPhone=L=>{
   const slots=cat.subcategories.find(s=>s.id===ytSub).slots||0;L=[...L];while(L.length<slots)L.push({w:{t:"Video Shot",d:""}});
-  $("#ytm").innerHTML=`<div class="win"><div class="bar">★ ${cat.subcategories.find(s=>s.id===ytSub).label}<i>_ □ ×</i></div>  <div class="body ph-grid">${L.map(({w})=>{const href=w.url||(w.yt?Y+w.yt:w.video?encodeURI(w.video):""),frame=w.video?`<video src="${encodeURI(w.video)}"${posterOf(w)} title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?playsinline=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:`<span>${w.t}</span>`;return `<figure class="ph-cell"><div class="phone"><div class="ph-scr">${frame}</div><span class="ph-isl"></span></div><figcaption><b>${w.t}</b>${href?`<a href="${href}" target="_blank" rel="noopener">ดูบน ${w.tiktok?"TikTok":w.video?"Video":"YouTube"} ↗</a>`:""}</figcaption></figure>`}).join("")}</div></div>`;
+  $("#ytm").innerHTML=`<div class="win"><div class="bar">★ ${cat.subcategories.find(s=>s.id===ytSub).label}<i>_ □ ×</i></div>  <div class="body ph-grid">${L.map(({w})=>{const href=w.url||(w.yt?Y+w.yt:w.video?encodeURI(w.video):""),frame=w.video?`<video src="${encodeURI(w.video)}"${posterOf(w)} title="${w.t}" controls playsinline preload="metadata"></video>`:w.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?playsinline=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:w.tiktok?`<iframe src="https://www.tiktok.com/player/v1/${w.tiktok}?music_info=1&description=1" title="${w.t}" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`:`<span>${w.t}</span>`;return `<figure class="ph-cell"><div class="phone"><div class="ph-scr">${frame}</div><span class="ph-isl"></span></div><figcaption><b>${w.t}</b>${href?`<a href="${href}" target="_blank" rel="noopener">${w.cta||`ดูบน ${w.tiktok?"TikTok":w.video?"Video":"YouTube"} ↗`}</a>`:""}</figcaption></figure>`}).join("")}</div></div>`;
 };
 const renderYT=(k=0)=>{
   const L=cat.items.map((w,i)=>({w,i})).filter(x=>x.w.subcategory===ytSub);if(ytKind==="phone")return renderPhone(L);if(!L.length)return;
